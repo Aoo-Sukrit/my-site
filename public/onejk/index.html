@@ -237,7 +237,7 @@ const net=DEMO?demoNet:liveNet;
 /* ================= มือถือผู้เล่น ================= */
 function Phone(root,room){
  const me=(!DEMO&&LS.get('ojk-p-'+room))||{sid:rid(16),t:rid(6),name:''};
- let S=null,link=null,online=false,seenAt=0,pick=null,qid='',end=0,key='',err='',last=0,draft=me.name;
+ let S=null,link=null,online=false,seenAt=0,pick=null,qid='',end=0,key='',err='',last=0,draft=me.name,tj=0;
  const mine=()=>S?.l.find(p=>p[0]===me.t);
  const say=m=>link?.send({sid:me.sid,t:me.t,...m})?.catch?.(()=>{});
  const hi=()=>say({k:'hi',name:me.name||undefined,img:me.name&&!mine()?me.img:undefined});
@@ -261,12 +261,12 @@ function Phone(root,room){
   else if(S.ph==='ask')b=`<div class="tb"><div></div></div><p class="qq">${esc(S.q)}</p><div class="pbs">${S.o.map((o,i)=>`<button class="pb panel ${pick?.c===i?'sel':''}" data-c="${i}" ${pick||over?'disabled':''}><i>${i+1}</i><span>${esc(o)}</span></button>`).join('')}</div><p role="status">${pick?(got?'ส่งคำตอบแล้ว รอเฉลยบนจอ':'กำลังส่งคำตอบ'):over?'หมดเวลา':'แตะแล้วเปลี่ยนไม่ได้ ไม่แน่ใจไม่ต้องตอบก็ได้'}</p>`;
   else if(S.ph==='show'){const d=m[3];b=mid(`${fg(d>0?'cheer':'think')}<p class="huge ${cls(d)}">${sg(d)}</p><h2>${S.v?'ข้อนี้ไม่คิดคะแนน':d>0?'ถูกต้อง':m[5]?'ยังไม่ใช่':'ไม่ได้ตอบ'}</h2><p>คำตอบคือ <b>${esc(S.o[S.a])}</b></p>`)}
   else b=mid(`${fg(m[4]<=3?'cheer':'hi')}<p>${S.ph==='final'?'จบเกมแล้ว คุณได้':'ตอนนี้คุณอยู่'}</p><p class="huge">ที่ ${m[4]}</p><h2>${m[2]} คะแนน</h2>${S.ph==='final'&&S.pz?.[m[4]-1]?`<p>รับรางวัล ${esc(S.pz[m[4]-1])}</p>`:''}`);
-  root.innerHTML=`<div class="ph">${hd}${b}${lost&&S?'<p role="status" style="text-align:center;color:var(--sun)">สัญญาณหลุด กำลังต่อใหม่</p>':''}</div>`}
- root.addEventListener('submit',e=>{e.preventDefault();const n=e.target.n.value.trim();draft=n;if(!me.img&&!DEMO){err='ใส่รูปก่อนนะ';return draw()}if(!n){err='ใส่ชื่อก่อนนะ';return draw()}err='';me.name=n;if(!DEMO)LS.set('ojk-p-'+room,me);e.target.querySelector('button').disabled=true;hi();try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}});
+  root.innerHTML=`<div class="ph">${hd}${b}${lost&&S?'<p role="status" style="text-align:center;color:var(--sun)">ไม่เจอจอหลัก กำลังต่อใหม่ ถ้าจอหลักเปิดห้องใหม่ให้สแกน QR อีกครั้ง</p>':''}</div>`}
+ root.addEventListener('submit',e=>{e.preventDefault();const n=e.target.n.value.trim();draft=n;if(!me.img&&!DEMO){err='ใส่รูปก่อนนะ';return draw()}if(!n){err='ใส่ชื่อก่อนนะ';return draw()}err='';me.name=n;if(!DEMO)LS.set('ojk-p-'+room,me);e.target.querySelector('button').disabled=true;tj=Date.now();hi();try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}});
  root.addEventListener('input',e=>{if(e.target.name==='n')draft=e.target.value});
  root.addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{me.img=await shot(f);err=''}catch{err='ใช้รูปนี้ไม่ได้ ลองรูปอื่น'}draw()});
  root.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.disabled||pick||S?.ph!=='ask'||Date.now()>=end)return;pick={c:+b.dataset.c,ms:Math.max(0,Math.round(S.dur-(end-Date.now())))};navigator.vibrate?.(30);push();draw()});
- setInterval(()=>{const n=Date.now();if(S?.ph==='ask'){const w=root.querySelector('.tb div');if(w)w.style.width=Math.max(0,(end-n)/S.dur*100)+'%';if(pick&&n-last>1500)push()}draw()},150);
+ setInterval(()=>{const n=Date.now();if(S?.ph==='ask'){const w=root.querySelector('.tb div');if(w)w.style.width=Math.max(0,(end-n)/S.dur*100)+'%';if(pick&&n-last>1500)push()}if(tj&&mine())tj=0;if(tj&&n-tj>7000){tj=0;err='ยังไม่เจอจอหลัก เช็กว่าจอหลักเปิดห้องอยู่ แล้วสแกน QR บนจอใหม่';key=''}draw()},150);
  setInterval(()=>{if(!S||(me.name&&!mine())||Date.now()-seenAt>9000)hi()},2500);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)hi()});
  draw();
@@ -349,8 +349,8 @@ function Host(BASE){
    return `<div class="stage"><h2 style="font-size:clamp(1.7rem,4.4cqw,3.6rem);text-align:center">ผู้ชนะ ${esc(Q.rounds[G.ri]?.t)}</h2><div class="pod">${o.map(p=>`<div class="p${p.r}">${av(p)}<h3>${esc(p.name)}</h3><p>${p.s} คะแนน ถูก ${p.ok} ข้อ${full(Q.prize[p.r-1])?`<br>${esc(Q.prize[p.r-1])}`:''}</p><div class="blk panel" style="height:calc(${h[p.r-1]??.42}*min(11rem,15vh))">${p.r}</div></div>`).join('')}</div>
    ${rest.length?`<div class="scroll rest" style="max-height:34vh;overflow-y:auto;flex:none">${table(rest,false)}</div>`:''}
    <div class="foot" style="justify-content:center">${btn('again','กลับหน้ารวม','big')}${btn('boom','ฉลองอีกที')}${btn('hist','ดูผลที่บันทึก')}</div></div>`}};
- function home(){const sv=LS.get(DEMO?'ojk-demo':'ojk-live'),can=!DEMO&&sv?.G&&Date.now()-sv.at<432e5&&Object.keys(sv.G.p).length;
-  return `<section class="home"><div><h1>แฟนพันธุ์แท้<span>ONE JK</span></h1><p class="lead">สแกน QR แล้วตอบจากมือถือตัวเอง ครบทุกข้อรู้ผลผู้ชนะทันที</p><div class="btns">${btn('open',DEMO?'ลองเล่น':'เปิดห้อง','big')}${can?btn('resume','กลับเข้าห้องเดิม'):''}${btn('edit','แก้คำถาม')}${btn('hist','ผลย้อนหลัง')}${DEMO?'<claude-share></claude-share>':''}</div></div>${scene()}</section>
+ function home(){const sv=LS.get(DEMO?'ojk-demo':'ojk-live'),can=!DEMO&&sv?.G?.room&&Date.now()-sv.at<432e5,np=can?Object.keys(sv.G.p).length:0;
+  return `<section class="home"><div><h1>แฟนพันธุ์แท้<span>ONE JK</span></h1><p class="lead">สแกน QR แล้วตอบจากมือถือตัวเอง ครบทุกข้อรู้ผลผู้ชนะทันที</p><div class="btns">${can?btn('resume',`กลับเข้าห้องเดิม${np?` (${np} คน)`:''}`,'big')+btn('open','เปิดห้องใหม่'):btn('open',DEMO?'ลองเล่น':'เปิดห้อง','big')}${btn('edit','แก้คำถาม')}${btn('hist','ผลย้อนหลัง')}${DEMO?'<claude-share></claude-share>':''}</div></div>${scene()}</section>
   <section class="rounds" aria-label="การให้คะแนน"><div><b>${sg(Q.plus)}</b><p>ตอบถูก</p></div><div><b>${sg(-Q.minus)}</b><p>ตอบผิด</p></div><div><b>0</b><p>ไม่ตอบ</p></div></section>`}
  /* ---- ผลย้อนหลัง ---- */
  const hist=()=>LS.get(DEMO?'ojk-hist-demo':'ojk-hist')||[];
