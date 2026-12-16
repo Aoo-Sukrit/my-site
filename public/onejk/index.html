@@ -240,7 +240,7 @@ function Phone(root,room){
  let S=null,link=null,online=false,seenAt=0,pick=null,qid='',end=0,key='',err='',last=0,draft=me.name,tj=0;
  const mine=()=>S?.l.find(p=>p[0]===me.t);
  const say=m=>link?.send({sid:me.sid,t:me.t,...m})?.catch?.(()=>{});
- const hi=()=>say({k:'hi',name:me.name||undefined,img:me.name&&!mine()?me.img:undefined});
+ const hi=()=>say({k:'hi',name:me.name||undefined,img:me.name&&!mine()?.[6]?me.img:undefined});
  const push=()=>{if(pick&&S?.ph==='ask'&&S.id===qid&&!S.got.includes(me.t)){last=Date.now();say({k:'ans',id:qid,c:pick.c,ms:pick.ms})}};
  function state(s){if(!s||typeof s!=='object'||!Array.isArray(s.l))return;S=s;seenAt=Date.now();
   if(s.ph==='ask'&&s.id!==qid){qid=s.id;pick=null;end=Date.now()+s.left}
@@ -285,7 +285,7 @@ function Host(BASE){
  const P=()=>Object.values(G.p);
  function ranks(){const a=P().sort((x,y)=>y.s-x.s||y.ok-x.ok||x.ms-y.ms||x.j-y.j);let r=0;a.forEach((p,i)=>{if(i){const b=a[i-1];if(p.s!==b.s||p.ok!==b.ok||p.ms!==b.ms)r=i}p.r=r+1});return a}
  const cur=()=>G.qs[G.i];
- function pub(){const x=cur(),s={ph:G.ph,rt:Q.rounds[G.ri]?.t||'',pt:[Q.plus,Q.minus],got:[],l:(G.ph==='lobby'?P():ranks()).map(p=>[p.t,p.name,p.s,p.d||0,p.r||0,p.a?1:0])};
+ function pub(){const x=cur(),s={ph:G.ph,rt:Q.rounds[G.ri]?.t||'',pt:[Q.plus,Q.minus],got:[],l:(G.ph==='lobby'?P():ranks()).map(p=>[p.t,p.name,p.s,p.d||0,p.r||0,p.a?1:0,p.img?1:0])};
   if(x&&G.ph!=='lobby'){s.id=G.id;s.n=G.i+1;s.m=G.qs.length}
   if(G.ph==='ask')Object.assign(s,{q:x.q,o:x.o,dur:Q.sec*1000,left:Math.max(0,G.end-Date.now()),got:P().filter(p=>p.a).map(p=>p.t)});
   if(G.ph==='show')Object.assign(s,{o:x.o,a:x.c,v:G.v?1:0});
