@@ -90,7 +90,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 .lobby{align-items:stretch;gap:1.5rem;min-height:0}.side{display:grid;align-content:center;gap:.6rem;width:min(38vh,30cqw)}.side .qr{width:100%}.lobby .side h2{font-size:clamp(1.3rem,2.7cqw,2.3rem)}.side>p{color:var(--soft)}
 .arena{position:relative;min-height:46vh;border-radius:1rem;background:var(--deep);overflow:hidden;width:100%}
 .bub{position:absolute;left:0;top:0;background:none;padding:0;color:#fff;min-height:0;will-change:transform}.bub .av{--av:var(--d);display:grid}.bub.new .av{animation:pop .5s}
-.bub u{position:absolute;left:50%;bottom:-.35em;transform:translateX(-50%);background:var(--dark);border-radius:1em;padding:0 .6em;font-size:max(13px,calc(var(--d)*.17));white-space:nowrap;max-width:135%;overflow:hidden;text-overflow:ellipsis;text-decoration:none;font-weight:500;line-height:1.5}.bub:hover u{text-decoration:line-through}
+.bub u{position:absolute;left:50%;bottom:-.35em;transform:translateX(-50%);background:var(--dark);border-radius:1em;padding:0 .6em;font-size:max(13px,calc(var(--d)*.17));white-space:nowrap;max-width:135%;overflow:hidden;text-overflow:ellipsis;text-decoration:none;font-weight:500;line-height:1.5}
 .empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:1.2rem;text-align:center;padding:1rem}
 @container(max-width:640px){.side{width:min(72cqw,36vh)}.lobby{grid-template-columns:minmax(0,1fr);justify-items:center;gap:1rem;text-align:center}.who{justify-content:center}.qr{width:min(60vw,36vh)}.clock{width:4.6rem;height:4.6rem}.opt{padding:.6rem;gap:.6rem;flex-wrap:wrap}#bar.play b{display:none}#bar.play{justify-content:space-between;gap:0}#bar.play .tool{padding:.2rem .35rem}}
 @container(max-width:860px){.tbl{grid-auto-flow:row!important;grid-template-rows:none!important;grid-auto-columns:auto}.tbl li{--fs:1.15rem;font-size:1.15rem}}
@@ -336,9 +336,9 @@ function Host(BASE){
   return `<ol class="tbl" style="grid-template-rows:repeat(${rows},auto);--fs:max(16px,${fs.toFixed(2)}rem)">${a.map((p,i)=>`<li class="${p.r===1&&d?'r1':''}" style="animation-delay:${Math.min(i*40,700)}ms"><b>${p.r}</b>${av(p)}<u>${esc(p.name)}</u><em class="${cls(p.d)}">${d?sg(p.d):''}</em><strong>${p.s}</strong></li>`).join('')}</ol>`}
  const V={
   lobby(){const L=P();return `<div class="stage"><div class="lobby"><div class="side"><div class="qr">${qr(url())}<p>${DEMO?'ตัวอย่าง QR ของจริงจะสแกนได้ตอนขึ้นเว็บ':'สแกนด้วยกล้องมือถือ'}</p></div><h2>${L.length?`ลงทะเบียนแล้ว <span style="color:var(--sun)">${L.length}</span> คน`:'สแกนเพื่อลงทะเบียน'}</h2><p>ใส่รูปกับชื่อเล่นครั้งเดียว ใช้ได้ทุกเกมตลอดงาน</p></div>
-   <div class="arena" id="arena">${L.map(p=>`<button class="bub" data-a="kick" data-t="${esc(p.t)}" title="เอาออก" aria-label="เอา ${esc(p.name)} ออก">${av(p)}<u>${esc(p.name)}</u></button>`).join('')||'<p class="empty">หน้าของทุกคนจะลอยขึ้นมาตรงนี้</p>'}</div></div>
+   <div class="arena" id="arena">${L.map(p=>`<button class="bub" data-a="kick" data-t="${esc(p.t)}" aria-label="${esc(p.name)}">${av(p)}<u>${esc(p.name)}</u></button>`).join('')||'<p class="empty">หน้าของทุกคนจะลอยขึ้นมาตรงนี้</p>'}</div></div>
    <div class="pick" role="group" aria-label="เลือกเกม">${Q.rounds.map((r,i)=>`<button data-a="round" data-i="${i}" aria-pressed="${G.ri===i}" ${live(r).length?'':'disabled'}>${esc(r.t)} (${live(r).length} ข้อ)</button>`).join('')}</div>
-   <div class="foot">${btn('start','เริ่มเกมนี้','big',L.length&&live(Q.rounds[G.ri]||{qs:[]}).length?'':'disabled')}${DEMO?'':btn('link','คัดลอกลิงก์เข้าเกม')}<span id="cp" role="status"></span></div></div>`},
+   <div class="foot">${btn('start','เริ่มเกมนี้','big',L.length&&live(Q.rounds[G.ri]||{qs:[]}).length?'':'disabled')}${DEMO?'':btn('link','คัดลอกลิงก์เข้าเกม')}<span id="cp" role="status"></span>${(k=>k?`<span class="sp"></span><span role="alert">เอา “${esc(k.name)}” ออกจากห้อง?</span>${btn('kickyes','เอาออก','no2')}${btn('kickno','ไม่เอาออก')}`:'')(ask[0]==='k'&&L.find(p=>'k'+p.t===ask))}</div></div>`},
   intro(){const L=P(),n=L.length;return `<div class="stage"><h2 style="font-size:clamp(2rem,5.4cqw,4.6rem);text-align:center">ผู้เข้าแข่งขัน <span style="color:var(--sun)">${n}</span> คน</h2><div class="wall" style="--av:min(${n<=10?9:n<=20?7:n<=32?5.6:4.2}rem,17cqw)">${L.map((p,i)=>`<div style="animation-delay:${Math.min(i*70,1800)}ms">${av(p)}<u>${esc(p.name)}</u></div>`).join('')}</div><div class="foot" style="justify-content:center">${btn('first','เริ่มข้อแรก','big')}<span>${esc(Q.rounds[G.ri]?.t)} · ${G.qs.length} ข้อ · ถูก ${sg(Q.plus)} ผิด ${sg(-Q.minus)} ไม่ตอบ 0</span></div></div>`},
   ready(){return `<div class="stage"><div class="ready">${fg('think')}<h2>ข้อ ${G.i+1} จาก ${G.qs.length}</h2><p class="huge" style="font-size:clamp(3rem,9cqw,8rem);font-weight:800;font-style:italic;line-height:1.1;color:var(--sun)" id="cd">3</p></div></div>`},
   ask(){const x=cur();return `<div class="stage"><div class="top">${head(x)}${clock}</div><div class="grid">${x.o.map((o,i)=>`<div class="opt panel"><i>${i+1}</i><span>${esc(o)}</span></div>`).join('')}</div><div class="foot"><p class="call">ตอบแล้ว <b id="got"></b></p><span class="sp"></span>${btn('stop','หมดเวลาเลย')}</div></div>`},
@@ -398,7 +398,9 @@ function Host(BASE){
   open(){ac();newRoom();music('lobby',104)},
   resume(){const s=LS.get('ojk-live').G;ac();open(s);if(s.ph==='ready'||s.ph==='ask')ready();else if(s.ph!=='show')music('lobby',104)},
   round(b){G.ri=+b.dataset.i;set('lobby')},
-  kick(b){const e=Object.entries(G.p).find(([,p])=>p.t===b.dataset.t);if(e){G.kick.push(e[0]);delete G.p[e[0]];set('lobby')}},
+  kick(b){ask='k'+b.dataset.t;render()},
+  kickno(){ask='';render()},
+  kickyes(){const t=ask.slice(1),e=Object.entries(G.p).find(([,p])=>p.t===t);ask='';if(e){G.kick.push(e[0]);delete G.p[e[0]]}set('lobby')},
   start(){G.qs=live(Q.rounds[G.ri]).map(x=>x.k==='tf'?{q:x.q,o:['จริง','มั่ว'],c:+x.a?0:1,n:x.n}:{q:x.q,o:[...x.o],c:x.a,n:x.n});G.i=0;G.log=[];P().forEach(p=>Object.assign(p,{s:0,ok:0,ms:0,d:0,a:null}));G.ph='intro';keep();render();cast(true);SND.fan();setTimeout(()=>{if(G?.ph==='intro'&&view==='game')music('lobby',126)},1800)},
   first(){ready()},
   stop(){if(G.ph==='ask')score()}, void:voidQ, board(){set('board');music('lobby',100)}, next(){G.i++;ready()}, final:finish,
