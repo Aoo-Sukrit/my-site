@@ -170,11 +170,11 @@ SND.count=n=>{const t=now();nt(n?660:1320,t,n?.18:.5,'square',.1);nt(n?330:660,t
 SND.reveal=()=>{const t=now();for(let i=0;i<12;i++)nz(t+i*.035,.05,.05+i*.012,2500);kick(t+.45,.7);clap(t+.45,.25);[62,66,69,74].forEach(n=>nt(mf(n),t+.45,.9,'sawtooth',.05));[74,78,81].forEach((n,i)=>nt(mf(n),t+.45+i*.09,.5,'triangle',.14))};
 SND.join=()=>{const t=now();nt(mf(76),t,.1,'triangle',.16);nt(mf(83),t+.08,.22,'triangle',.16)};
 SND.fan=()=>{const t=now();[[60,0,.15],[60,.17,.15],[60,.34,.15],[65,.51,.4],[69,.95,.15],[72,1.12,.9]].forEach(([n,a,d])=>{nt(mf(n),t+a,d+.1,'sawtooth',.06);nt(mf(n+12),t+a,d+.1,'square',.045);nt(mf(n-12),t+a,d+.1,'triangle',.16)});[0,.51,1.12].forEach(a=>{kick(t+a,.6);clap(t+a,.2)})};
-const okImg=x=>typeof x==='string'&&x.length<24000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x);
+const okImg=x=>typeof x==='string'&&x.length<90000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x);
 const hue=t=>[...String(t)].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
 const av=p=>okImg(p.img)?`<img class="av" src="${p.img}" alt="">`:`<span class="av" style="background:hsl(${hue(p.t)} 55% 40%)"><span>${esc([...String(p.name)][0]||'?')}</span></span>`;
 async function shot(f){let src;try{src=await createImageBitmap(f,{imageOrientation:'from-image'})}catch{src=await new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)})}
- const w=src.width,h=src.height,z=Math.min(w,h),c=document.createElement('canvas');c.width=c.height=144;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,144,144);x.drawImage(src,(w-z)/2,(h-z)/2,z,z,0,0,144,144);return c.toDataURL('image/jpeg',.72)}
+ const w=src.width,h=src.height,z=Math.min(w,h),c=document.createElement('canvas');c.width=c.height=320;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,320,320);x.imageSmoothingQuality='high';x.drawImage(src,(w-z)/2,(h-z)/2,z,z,0,0,320,320);return c.toDataURL('image/jpeg',.82)}
 let fxR=0;
 function hush(){cancelAnimationFrame(fxR);const c=$('#fx');c.width=c.width}
 function party(n=140){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
