@@ -7,6 +7,8 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    // เกมแฟนพันธุ์แท้ ONE JK เป็นหน้า static กับไลบรารีที่ย่อมาแล้ว ไม่ใช่โค้ด Next
+    "public/onejk/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
