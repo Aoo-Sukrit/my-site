@@ -300,7 +300,7 @@ function Phone(root,room){
 /* ================= จอหลัก ================= */
 function Host(BASE){
  const okQ=x=>x&&Array.isArray(x.rounds)&&x.rounds.length&&x.rounds.every(r=>Array.isArray(r.qs))&&Array.isArray(x.prize);
- let Q=LS.get('ojk-quiz6');if(!okQ(Q))Q=clone(BASE);
+ let Q=LS.get('ojk-quiz7');if(!okQ(Q))Q=clone(BASE);
  const rdy=x=>full(x.q)&&(x.k==='tf'||x.o.every(full)),live=r=>r.qs.filter(rdy);
  let G=null,link=null,online=false,view='home',tab=0,ask='',msg='',T=null,snd0=LS.get('ojk-snd')!==false,bots=[];
  snd=snd0;
@@ -395,9 +395,9 @@ function Host(BASE){
  /* ---- บันทึกคำถาม ---- */
  let dbDoc=null,dirty=false,st;
  const say=m=>{msg=m;const e=$('#sv');if(e)e.textContent=m};
- function saveQ(){Q.at=Date.now();LS.set('ojk-quiz6',Q);dirty=true;say('บันทึกแล้ว');clearTimeout(st);st=setTimeout(pushQ,700)}
+ function saveQ(){Q.at=Date.now();LS.set('ojk-quiz7',Q);dirty=true;say('บันทึกแล้ว');clearTimeout(st);st=setTimeout(pushQ,700)}
  async function pushQ(){if(!dbDoc)return;const at=Q.at;try{await dbDoc.set({json:JSON.stringify(Q),at});if(at===Q.at)dirty=false}catch{say('บันทึกได้เฉพาะในเครื่องนี้')}}
- if(DEMO)(async()=>{try{const db=await window.claude?.use?.('db');if(!db)return;const d=db.doc('game/quiz6'),s=await d.get();if(s.exists){let x;try{x=JSON.parse(s.data().json)}catch{}if(okQ(x)&&(x.at||0)>(Q.at||0)&&!dirty){Q=x;LS.set('ojk-quiz6',Q);if(view!=='game')render()}}dbDoc=d;if(dirty)pushQ()}catch{}})();
+ if(DEMO)(async()=>{try{const db=await window.claude?.use?.('db');if(!db)return;const d=db.doc('game/quiz7'),s=await d.get();if(s.exists){let x;try{x=JSON.parse(s.data().json)}catch{}if(okQ(x)&&(x.at||0)>(Q.at||0)&&!dirty){Q=x;LS.set('ojk-quiz7',Q);if(view!=='game')render()}}dbDoc=d;if(dirty)pushQ()}catch{}})();
 
  const B=new Map();let bubRun=0;
  function bubbles(){const el=$('#arena');if(!el)return;const run=++bubRun,els=[...el.querySelectorAll('.bub')],n=els.length;for(const k of [...B.keys()])if(!els.some(e=>e.dataset.t===k))B.delete(k);if(!n)return;
