@@ -71,6 +71,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 .opt span{flex:1}.opt em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .opt.on{background:var(--sun);color:var(--dark)}.opt.on i{background:var(--dark);color:var(--sun)}
 .opt.off{background-image:none;color:#9cc7d0}.opt.off i{background:#9cc7d0}
+.grid.res{max-height:none}.grid.res .opt{flex-wrap:wrap;align-content:center;row-gap:.45rem;padding-block:.6rem}.whoa{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:.3rem .35rem}.whoa:empty{display:none}.opt .whoa>span{flex:none;display:grid;justify-items:center;gap:.1rem;width:calc(var(--wa) + .9rem);font-size:max(13px,.68rem);font-weight:400;line-height:1.25}.whoa .av{--av:var(--wa)}.whoa u{text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.opt.off .whoa{color:#fff}.call small{font-size:.75em;font-weight:400;color:var(--soft)}
 .note{font-size:1.15rem;background:var(--deep);padding:.6rem 1rem;border-radius:.5rem}
 .call{font-size:1.4rem;font-weight:600}.call b{color:var(--sun);font-weight:600}
 .ready{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;gap:.5rem}.ready svg{height:34vh}.ready h2{font-size:clamp(2.4rem,7cqw,6rem)}
@@ -300,7 +301,7 @@ function Phone(root,room){
 /* ================= จอหลัก ================= */
 function Host(BASE){
  const okQ=x=>x&&Array.isArray(x.rounds)&&x.rounds.length&&x.rounds.every(r=>Array.isArray(r.qs))&&Array.isArray(x.prize);
- let Q=LS.get('ojk-quiz8');if(!okQ(Q))Q=clone(BASE);
+ let Q=LS.get('ojk-quiz9');if(!okQ(Q))Q=clone(BASE);
  const rdy=x=>full(x.q)&&(x.k==='tf'||x.o.every(full)),live=r=>r.qs.filter(rdy);
  let G=null,link=null,online=false,view='home',tab=0,ask='',msg='',T=null,snd0=LS.get('ojk-snd')!==false,bots=[];
  snd=snd0;
@@ -367,8 +368,8 @@ function Host(BASE){
   intro(){const L=P(),n=L.length;return `<div class="stage"><h2 style="font-size:clamp(2rem,5.4cqw,4.6rem);text-align:center">ผู้เข้าแข่งขัน <span style="color:var(--sun)">${n}</span> คน</h2><div class="wall" style="--av:min(${n<=10?9:n<=20?7:n<=32?5.6:4.2}rem,17cqw)">${L.map((p,i)=>`<div style="animation-delay:${Math.min(i*70,1800)}ms">${av(p)}<u>${esc(p.name)}</u></div>`).join('')}</div><div class="foot" style="justify-content:center">${btn('first','เริ่มข้อแรก','big')}<span>${esc(Q.rounds[G.ri]?.t)} · ${G.qs.length} ข้อ · ถูก ${sg(Q.plus)} ผิด ${sg(-Q.minus)} ไม่ตอบ 0</span></div></div>`},
   ready(){return `<div class="stage"><div class="ready">${fg('think')}<h2>ข้อ ${G.i+1} จาก ${G.qs.length}</h2><p class="huge" style="font-size:clamp(3rem,9cqw,8rem);font-weight:800;font-style:italic;line-height:1.1;color:var(--sun)" id="cd">3</p></div></div>`},
   ask(){const x=cur();return `<div class="stage"><div class="top">${head(x)}${clock}</div><div class="grid">${x.o.map((o,i)=>`<div class="opt panel"><i>${i+1}</i><span>${esc(o)}</span></div>`).join('')}</div><div class="foot"><p class="call">ตอบแล้ว <b id="got"></b></p><span class="sp"></span>${btn('stop','หมดเวลาเลย')}</div></div>`},
-  show(){const x=cur(),L=P(),n=i=>L.filter(p=>p.a?.c===i).length,no=L.filter(p=>!p.a).length;return `<div class="stage"><div class="top">${head(x)}</div><div class="grid">${x.o.map((o,i)=>`<div class="opt panel ${i===x.c?'on':'off'}"><i>${i+1}</i><span>${esc(o)}</span><em>${n(i)} คน</em></div>`).join('')}</div>${full(x.n)?`<p class="note">${esc(x.n)}</p>`:''}
-   <p class="call" role="status">${G.v?'ข้อนี้ไม่คิดคะแนน':`ถูก <b>${n(x.c)}</b> ผิด <b>${L.length-no-n(x.c)}</b> ไม่ตอบ <b>${no}</b>`}</p><div class="foot">${btn('board','ดูตารางคะแนน','big')}<span class="sp"></span>${btn('void',G.v?'กลับมาคิดคะแนน':'ไม่คิดคะแนนข้อนี้')}</div></div>`},
+  show(){const x=cur(),L=P(),n=i=>L.filter(p=>p.a?.c===i).length,no=L.filter(p=>!p.a).length;return `<div class="stage"><div class="top" style="min-height:0">${head(x)}</div><div class="grid res" style="--wa:${L.length>16?1.9:2.4}rem">${x.o.map((o,i)=>`<div class="opt panel ${i===x.c?'on':'off'}"><i>${i+1}</i><span>${esc(o)}</span><em>${n(i)} คน</em><div class="whoa">${L.filter(p=>p.a?.c===i).map(p=>`<span>${av(p)}<u>${esc(p.name)}</u></span>`).join('')}</div></div>`).join('')}</div>${full(x.n)?`<p class="note">${esc(x.n)}</p>`:''}
+   <p class="call" role="status">${G.v?'ข้อนี้ไม่คิดคะแนน':`ถูก <b>${n(x.c)}</b> ผิด <b>${L.length-no-n(x.c)}</b> ไม่ตอบ <b>${no}</b>${no&&!G.v?`<small> ${esc(L.filter(p=>!p.a).map(p=>p.name).join(', '))}</small>`:''}`}</p><div class="foot">${btn('board','ดูตารางคะแนน','big')}<span class="sp"></span>${btn('void',G.v?'กลับมาคิดคะแนน':'ไม่คิดคะแนนข้อนี้')}</div></div>`},
   board(){const a=ranks(),end=G.i+1>=G.qs.length;return `<div class="stage"><h2 style="font-size:clamp(1.6rem,3.6cqw,3rem)">คะแนนหลังข้อ ${G.i+1}</h2>${table(a)}<div class="foot">${btn(end?'final':'next',end?'ประกาศผู้ชนะ':'ข้อต่อไป','big')}<span>${end?'':`เหลืออีก ${G.qs.length-G.i-1} ข้อ`}</span></div></div>`},
   final(){const a=ranks(),top=a.slice(0,3),o=top.length===3?[top[1],top[0],top[2]]:top.length===2?[top[1],top[0]]:top,h=[1,.66,.42],rest=a.slice(3);
    return `<div class="stage"><h2 style="font-size:clamp(1.7rem,4.4cqw,3.6rem);text-align:center">ผู้ชนะ ${esc(Q.rounds[G.ri]?.t)}</h2><div class="pod">${o.map(p=>`<div class="p${p.r}">${av(p)}<h3>${esc(p.name)}</h3><p>${p.s} คะแนน ถูก ${p.ok} ข้อ${full(Q.prize[p.r-1])?`<br>${esc(Q.prize[p.r-1])}`:''}</p><div class="blk panel" style="height:calc(${h[p.r-1]??.42}*min(11rem,15vh))">${p.r}</div></div>`).join('')}</div>
@@ -395,9 +396,9 @@ function Host(BASE){
  /* ---- บันทึกคำถาม ---- */
  let dbDoc=null,dirty=false,st;
  const say=m=>{msg=m;const e=$('#sv');if(e)e.textContent=m};
- function saveQ(){Q.at=Date.now();LS.set('ojk-quiz8',Q);dirty=true;say('บันทึกแล้ว');clearTimeout(st);st=setTimeout(pushQ,700)}
+ function saveQ(){Q.at=Date.now();LS.set('ojk-quiz9',Q);dirty=true;say('บันทึกแล้ว');clearTimeout(st);st=setTimeout(pushQ,700)}
  async function pushQ(){if(!dbDoc)return;const at=Q.at;try{await dbDoc.set({json:JSON.stringify(Q),at});if(at===Q.at)dirty=false}catch{say('บันทึกได้เฉพาะในเครื่องนี้')}}
- if(DEMO)(async()=>{try{const db=await window.claude?.use?.('db');if(!db)return;const d=db.doc('game/quiz8'),s=await d.get();if(s.exists){let x;try{x=JSON.parse(s.data().json)}catch{}if(okQ(x)&&(x.at||0)>(Q.at||0)&&!dirty){Q=x;LS.set('ojk-quiz8',Q);if(view!=='game')render()}}dbDoc=d;if(dirty)pushQ()}catch{}})();
+ if(DEMO)(async()=>{try{const db=await window.claude?.use?.('db');if(!db)return;const d=db.doc('game/quiz9'),s=await d.get();if(s.exists){let x;try{x=JSON.parse(s.data().json)}catch{}if(okQ(x)&&(x.at||0)>(Q.at||0)&&!dirty){Q=x;LS.set('ojk-quiz9',Q);if(view!=='game')render()}}dbDoc=d;if(dirty)pushQ()}catch{}})();
 
  const B=new Map();let bubRun=0;
  function bubbles(){const el=$('#arena');if(!el)return;const run=++bubRun,els=[...el.querySelectorAll('.bub')],n=els.length;for(const k of [...B.keys()])if(!els.some(e=>e.dataset.t===k))B.delete(k);if(!n)return;
