@@ -541,6 +541,9 @@ function Host(BASE,KEY){
    all:pre=>o().then(db=>new Promise(ok=>{const out={},r=db.transaction('px').objectStore('px').openCursor(IDBKeyRange.bound(pre,pre+'\uffff'));r.onsuccess=()=>{const c=r.result;if(c){out[c.key]=c.value;c.continue()}else ok(out)};r.onerror=()=>ok(out)})).catch(()=>({}))}})();
  function loadPx(){for(const k in PX)delete PX[k];const room=G.room;IDB.all(room+'|').then(o=>{if(!G||G.room!==room)return;for(const[k,v]of Object.entries(o)){const[,t,i]=k.split('|');if(okPx(v))(PX[t]??=[])[+i]=v}P().forEach(p=>p.px=[1,2,3,4].map(i=>PX[p.t]?.[i]?.length||0));cast();if(G.ph==='ss')ssShow(true)})}
  const nv1=()=>P().filter(p=>p.v1).length;
+ /* เวลาที่แต่ละเสียงเข้ามา ใช้ตัดสินตอนคะแนนเท่ากัน: ใครได้ถึงยอดนั้นก่อนได้ก่อน */
+ const since=(o,w,old)=>{const r={},t0=Date.now();for(const t of w)r[t]=old?.includes(t)&&o?.[t]?o[t]:t0;return r};
+ const reach=(k,ks)=>{const r={};P().forEach(p=>(p[k]||[]).forEach(t=>{const x=p[ks]?.[t]||0;if(x>(r[t]||0))r[t]=x}));return r};
  function count1(){const a=nv1(),n=P().length;document.querySelectorAll('.g1a').forEach(e=>e.textContent=a);document.querySelectorAll('.g1b').forEach(e=>e.textContent=n);document.querySelectorAll('.vmx').forEach(e=>e.textContent=vmax1());const v=$('.vob');if(v)v.textContent=`โหวตชุดเปิดอยู่ · โหวตแล้ว ${a} คน`}
  /* ---- สไลด์โชว์ ---- */
  let ssT=0,ssK=0,qaT=0,qK=0,qrC=['',''];
@@ -579,7 +582,7 @@ function Host(BASE,KEY){
  let pkKey=null,pkT=0,pkAt=0;
  function tally(){const L=P(),N=L.length,c1={},c2={},cnt=(a,c)=>(a||[]).forEach(t=>c[t]=(c[t]||0)+1);
   if(G.vo)L.forEach(p=>cnt(p.v1,c1));else Object.assign(c1,G.c1||{});
-  const r1={open:!!G.vo,n:G.vo?nv1():G.n1??null,N,rows:L.map(p=>[p.name,c1[p.t]||0,(G.fin||[]).includes(p.t)?1:0]).sort((a,b)=>b[1]-a[1])};let r2=null;
+  const k1=reach('v1','v1s'),r1={open:!!G.vo,n:G.vo?nv1():G.n1??null,N,rows:L.map(p=>[p.name,c1[p.t]||0,(G.fin||[]).includes(p.t)?1:0,k1[p.t]||0,p.j]).sort((a,b)=>b[1]-a[1]||a[3]-b[3]||a[4]-b[4])};if(G.vo)r1.rows.forEach((x,i)=>x[2]=i<5&&x[1]>0?1:0);r1.tb=1;r1.rows.forEach(x=>x.length=3);let r2=null;
   if(G.cand?.length){const open=G.ph==='v2';if(open)L.forEach(p=>cnt(p.v,c2));else(G.res||[]).forEach(x=>c2[x.t]=x.n2);r2={open,n:open?L.filter(p=>p.v).length:G.n2??null,N,rows:G.cand.map(t=>[byT(t)?.name||(G.res||[]).find(x=>x.t===t)?.name||'?',c2[t]||0,0]).sort((a,b)=>b[1]-a[1])}}
   return{room:G.room,ph:G.ph,at:Date.now(),r1,r2}}
  async function sendPeek(){if(DEMO||!KEY||!link||!G)return;pkAt=Date.now();try{pkKey??=await crypto.subtle.importKey('raw',b64(KEY),'AES-GCM',false,['encrypt']);const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},pkKey,new TextEncoder().encode(JSON.stringify(tally()))));link?.send({iv:u64(iv),ct:u64(ct)},'pk')}catch{}}
@@ -616,8 +619,8 @@ function Host(BASE,KEY){
    cast()}
   else if(m.k==='vote'&&p){const q=Number.isFinite(+m.q)?+m.q:0;
    if(Array.isArray(m.v)&&!(q&&q<(p.vq||0))){const ok=t=>typeof t==='string'&&t!==p.t,v=[...new Set(m.v)].filter(ok);
-    if(G.vo&&G.ph!=='v2'&&m.id===G.vid){const w=v.filter(byT).slice(0,vmax1());p.v1=w.length?w:null;if(q)p.vq=q;keep();count1();peekSoon()}
-    else if(G.ph==='v2'&&m.id===G.id){const w=v.filter(t=>G.cand.includes(t)).slice(0,vmax());p.v=w.length?w:null;if(q)p.vq=q;keep();count2();peekSoon()}}
+    if(G.vo&&G.ph!=='v2'&&m.id===G.vid){const w=v.filter(byT).slice(0,vmax1());p.v1s=since(p.v1s,w,p.v1);p.v1=w.length?w:null;if(q)p.vq=q;keep();count1();peekSoon()}
+    else if(G.ph==='v2'&&m.id===G.id){const w=v.filter(t=>G.cand.includes(t)).slice(0,vmax());p.vs=since(p.vs,w,p.v);p.v=w.length?w:null;if(q)p.vq=q;keep();count2();peekSoon()}}
    cast()}
   else if(m.k==='px'&&p){const i=m.i|0;if(i>=1&&i<=4&&okPx(m.img)){(PX[p.t]??=[])[i]=m.img;p.px=[1,2,3,4].map(j=>PX[p.t][j]?.length||0);IDB.put(G.room+'|'+p.t+'|'+i,m.img);keep()}cast()}
   else if(m.k==='th'&&p)sendTh();
@@ -770,9 +773,9 @@ function Host(BASE,KEY){
   qastart(){G.qi=0;G.qq='';G.qu=[];set('qa');SND.fan()},
   qadraw(){const L=String(LS.get('ojk-pq')||PQ.join('\n')).split('\n').map(x=>x.trim().slice(0,160)).filter(Boolean);if(!L.length)return;let c=L.filter(x=>!(G.qu||[]).includes(x));if(!c.length){G.qu=[];c=L}G.qq=c[Math.floor(Math.random()*c.length)];(G.qu??=[]).push(G.qq);set('qa');SND.reveal()},
   qanext(){G.qi++;G.qq='';qK=0;set('qa');SND.reveal()},
-  vclose(){const r1=G.vo&&G.ph!=='v2',c={};ask='';P().forEach(p=>((r1?p.v1:p.v)||[]).forEach(t=>c[t]=(c[t]||0)+1));const n=t=>c[t]||0;
-   if(r1){const L=P().sort((a,b)=>n(b.t)-n(a.t)||a.j-b.j);if(L.length<2)return render();stopMusic();G.c1=c;G.n1=nv1();const cut=Math.max(1,n(L[Math.min(4,L.length-1)].t));let F=L.filter(p=>n(p.t)>=cut);if(F.length<2)F=L.slice(0,Math.min(5,L.length));G.fin=F.map(p=>p.t).sort(()=>Math.random()-.5);G.fi=-1;G.vo=0;G.v1done=1;set('fin');SND.reveal()}
-   else if(G.ph==='v2'){stopMusic();G.n2=P().filter(p=>p.v).length;const F=G.fin.map(byT).filter(Boolean).sort((a,b)=>n(b.t)-n(a.t)||(G.c1?.[b.t]||0)-(G.c1?.[a.t]||0)||a.j-b.j);G.res=F.map(p=>({t:p.t,name:p.name,n1:G.c1?.[p.t]||0,n2:n(p.t)}));G.rs=0;G.cdEnd=0;set('rv');SND.reveal()}},
+  vclose(){const r1=G.vo&&G.ph!=='v2',c={};ask='';P().forEach(p=>((r1?p.v1:p.v)||[]).forEach(t=>c[t]=(c[t]||0)+1));const n=t=>c[t]||0,rk=reach(r1?'v1':'v',r1?'v1s':'vs'),rt=t=>rk[t]||0;
+   if(r1){const L=P().sort((a,b)=>n(b.t)-n(a.t)||rt(a.t)-rt(b.t)||a.j-b.j);if(L.length<2)return render();stopMusic();G.c1=c;G.n1=nv1();let F=L.filter(p=>n(p.t)>0).slice(0,5);if(F.length<2)F=L.slice(0,Math.min(5,L.length));G.fin=F.map(p=>p.t).sort(()=>Math.random()-.5);G.fi=-1;G.vo=0;G.v1done=1;set('fin');SND.reveal()}
+   else if(G.ph==='v2'){stopMusic();G.n2=P().filter(p=>p.v).length;const F=G.fin.map(byT).filter(Boolean).sort((a,b)=>n(b.t)-n(a.t)||(G.c1?.[b.t]||0)-(G.c1?.[a.t]||0)||rt(a.t)-rt(b.t)||a.j-b.j);G.res=F.map(p=>({t:p.t,name:p.name,n1:G.c1?.[p.t]||0,n2:n(p.t)}));G.rs=0;G.cdEnd=0;set('rv');SND.reveal()}},
   finall(){G.fi=G.fin.length;set('fin');SND.fan();party(160)},
   finnext(){G.fi++;set('fin');G.fi<G.fin.length?SND.reveal():SND.fan()},
   g2final(){G.fin=G.fin.filter(byT);G.cand=[...G.fin];P().forEach(p=>p.v=null);G.id='v2-'+(++G.nz);ask='';set('v2');SND.count(0);music('ask',104);thAt=0;sendTh()},
@@ -823,7 +826,7 @@ async function Peek(k,room){const d=document.createElement('div');d.style.cssTex
  const box=h=>{d.innerHTML=`<div class="ph pk">${h}</div>`};box(`<div class="mid">${fg('think')}<h2>กำลังเปิด</h2></div>`);
  let key;try{[key]=await unlock(k,['decrypt'])}catch{return box(`<div class="mid">${fg('think')}<h2>ลิงก์ไม่ถูกต้อง</h2><p>ใช้ลิงก์ที่คัดลอกจากปุ่มบนจอหลัก</p></div>`)}
  let S=null,T=null,at=0,online=false,link=null,bad=false;
- const tbl=(r,t)=>{if(!r)return '';const mx=Math.max(1,...r.rows.map(x=>x[1]));let rk=0;return `<section class="pks"><h2>${t}</h2><p class="pkn">${r.open?'<b class="pkon">เปิดโหวตอยู่</b>':'<b>ปิดโหวตแล้ว</b>'} · โหวตแล้ว ${r.n??'-'} จาก ${r.N} คน</p><ol class="pkl">${r.rows.map((x,i)=>{if(!i||x[1]!==r.rows[i-1][1])rk=i+1;return `<li class="${x[2]?'fin':''}"><b>${rk}</b><u>${esc(x[0])}${x[2]?' <i>เข้ารอบ</i>':''}</u><strong>${x[1]}</strong><span class="pkb"><i style="width:${(x[1]/mx*100).toFixed(1)}%"></i></span></li>`}).join('')||'<li><u>ยังไม่มีคนลงทะเบียน</u></li>'}</ol></section>`};
+ const tbl=(r,t)=>{if(!r)return '';const mx=Math.max(1,...r.rows.map(x=>x[1]));let rk=0;return `<section class="pks"><h2>${t}</h2><p class="pkn">${r.open?'<b class="pkon">เปิดโหวตอยู่</b>':'<b>ปิดโหวตแล้ว</b>'} · โหวตแล้ว ${r.n??'-'} จาก ${r.N} คน</p><ol class="pkl">${r.rows.map((x,i)=>{if(r.tb||!i||x[1]!==r.rows[i-1][1])rk=i+1;return `<li class="${x[2]?'fin':''}"><b>${rk}</b><u>${esc(x[0])}${x[2]?(r.open?' <i>ตอนนี้ติด 5 คน</i>':' <i>เข้ารอบ</i>'):''}</u><strong>${x[1]}</strong><span class="pkb"><i style="width:${(x[1]/mx*100).toFixed(1)}%"></i></span></li>`}).join('')||'<li><u>ยังไม่มีคนลงทะเบียน</u></li>'}</ol></section>`};
  const draw=()=>{if(bad)return;const lost=!online||Date.now()-at>20000;box(`<div class="pkh"><p class="call"><b>ผลโหวตสด</b> · ส่วนตัว</p><p class="sub">ห้อง ${esc(room)}${T?` · อัปเดต ${new Date(T.at).toLocaleTimeString('th-TH')}`:''}</p></div>${T?(T.r2&&(T.r2.open||!T.r1.open)?tbl(T.r2,'รอบตัดสิน')+tbl(T.r1,'รอบแรก'):tbl(T.r1,'รอบแรก')+tbl(T.r2,'รอบตัดสิน')):`<div class="mid">${fg('think')}<h2>รอข้อมูลจากจอหลัก</h2><p>เปิดห้องบนจอหลักไว้ แล้วรอสักครู่</p></div>`}${lost&&T?'<p role="status" class="lost">ยังไม่ได้ข้อมูลใหม่จากจอหลัก กำลังลองอีกครั้ง</p>':''}<p class="sub">หน้านี้เห็นคะแนนโหวต อย่าเปิดบนจอใหญ่</p>`)};
  const ask=()=>link?.send({k:'peek',sid:'pk'+rid(6),t:'peek'})?.catch?.(()=>{});
  const start=()=>Promise.resolve(net.player(room,{state(s){S=s},thumbs(){},pp(){},
