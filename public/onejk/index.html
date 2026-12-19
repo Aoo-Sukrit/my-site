@@ -110,39 +110,131 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 @keyframes rot{to{rotate:1turn}}
 .pzin{display:grid;gap:.3rem;width:min(100%,26rem);text-align:left;font-size:max(calc(14*var(--u,1px)),.9rem);color:var(--soft)}.pzin textarea{background:#fff;color:var(--dark);border:0;border-radius:.6rem;padding:.5rem .8rem;font-size:max(calc(16*var(--u,1px)),1.05rem);line-height:1.5;resize:vertical}
 .pxg{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.pxs{color:inherit;font-family:inherit;position:relative;aspect-ratio:3/4;border-radius:14px;background:var(--deep);border:2px dashed var(--mid);display:grid;align-content:end;justify-items:center;gap:4px;padding:8px;overflow:hidden;text-align:center;font-size:15px;font-weight:500;line-height:1.3;cursor:pointer}.pxs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pxs span,.pxs em{position:relative;background:#000a;border-radius:8px;padding:2px 8px;font-style:normal}.pxs em{font-size:13px;color:var(--sun);font-weight:400}.pxs.ok{border-style:solid;border-color:var(--sun)}.pxs:focus-within{outline:3px solid var(--sun);outline-offset:2px}
-.ssw{flex:1;display:flex;align-items:center;justify-content:center;gap:max(1.5rem,5cqw);min-height:0}.pol{background:#fff;padding:.9rem .9rem 0;border-radius:.3rem;box-shadow:0 1rem 2.4rem #0007;rotate:var(--rot,-2deg);margin:0;display:grid;justify-items:center;flex:none}.pol.in{animation:polin .6s cubic-bezier(.2,.9,.3,1.2)}@keyframes polin{from{opacity:0;transform:translateY(2rem) scale(.92)}}
-.polp{height:min(58vh,50cqw);aspect-ratio:3/4;background:#e9efe9;overflow:hidden;--av:100%;display:grid}.polp.sq{aspect-ratio:1;height:min(50vh,42cqw)}.polp img{width:100%;height:100%;object-fit:cover;display:block}.polp .av{width:100%;height:100%;border-radius:0}.pol figcaption{color:#14532d;font-weight:800;font-style:italic;font-size:clamp(1.4rem,3.2cqw,2.6rem);padding:.25rem 0 .45rem;max-width:min(44vh,38cqw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ssi{display:grid;gap:.7rem;justify-items:center;text-align:center;max-width:36cqw}.ssi .qr{width:min(28vh,17cqw)}.ssi h2{font-size:clamp(1.3rem,3cqw,2.4rem);color:var(--sun);min-height:1.3em}.ssi p{font-size:1.2rem}
-.qcard{background:var(--frame);color:var(--dark);border-radius:1rem;padding:1rem 1.5rem;font-size:clamp(1.4rem,3.4cqw,2.8rem);font-weight:600;line-height:1.35;animation:pop .5s}.qcard.q{font-size:clamp(3rem,9cqw,7rem);font-style:italic;font-weight:800;color:var(--mid);min-width:2.2em;line-height:1.2}
 .vob{font-size:max(calc(14*var(--u,1px)),.95rem);color:var(--hot);font-weight:500}
-.hubw{gap:.7rem}.hubw h2{font-size:clamp(2rem,5.6cqw,4.6rem)}.hubs{font-size:1.35rem}.hubs b{color:var(--sun);font-size:1.5em;font-weight:700}.hubw .pzin{margin-top:.4rem}
-.slw{position:relative;flex:1;height:100dvh;min-height:0;overflow:hidden;background:#04140b}
-.sl{position:absolute;inset:0;container-type:size;overflow:hidden}
-.sli{position:absolute;inset:0;display:flex;gap:3px;background:#04140b;z-index:1;animation:slin 1.1s cubic-bezier(.2,.7,.2,1) both}.sli.out{z-index:0;animation:slout 1.1s ease both}
-@keyframes slin{from{opacity:0;transform:translateX(3%)}}@keyframes slout{to{opacity:0}}
-.hero{flex:none;height:100%;width:min(75cqh,58cqw);overflow:hidden;position:relative;background:var(--deep)}
-.hero>img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 9s ease-out both}@keyframes kb{from{transform:scale(1.07)}}
-.cap,.strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:5cqh 2.2cqh 1.8cqh;background:linear-gradient(transparent,#000b);color:#fff;font-size:2.3cqh;font-weight:500;letter-spacing:.02em}
-.h0{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,var(--mid),var(--deep) 72%);overflow:hidden}.h0 .bg{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(40px) saturate(1.3);opacity:.5}.h0 .av{position:relative;--av:min(58cqh,44cqw);box-shadow:0 3cqh 8cqh #0008}.h0 .av>span{font-size:.45em}
-.rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;flex:none}.strip figure{margin:0;aspect-ratio:3/4;overflow:hidden;position:relative;background:var(--deep)}.strip img{width:100%;height:100%;object-fit:cover;display:block}.strip figcaption{font-size:1.9cqh;padding:3cqh 1.4cqh 1.2cqh}
-.strip .vbx{grid-column:span 2;height:0;min-height:100%;overflow:hidden;padding:2cqh}.strip .vbx.c{grid-column:span 1;gap:1.2cqh}.strip .vbx.c .vbt p{font-size:2.2cqh}.strip .vbx.c .vbt .vc{font-size:2.4cqh}.strip .vbx.c .vbt .vc b{font-size:6.5cqh}
-.inf{flex:1;min-height:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3cqh;padding:3cqh 4cqh 5.5cqh;background:linear-gradient(140deg,var(--deep),#04140b 75%);overflow:hidden}
-.inf.tall{grid-template-columns:minmax(0,1fr);align-content:center;gap:6cqh}
-.nmb{display:flex;align-items:center;gap:3cqh;min-width:0}.nmb .av{--av:15cqh}.nmb>div{min-width:0}
-.nmb h2{font-size:min(9.5cqh,7cqw);line-height:1.12;color:#fff;overflow-wrap:anywhere;font-style:italic;font-weight:800}.nmb p{font-size:2.8cqh;color:var(--soft);margin-top:.6cqh}
-.inf.tall .nmb h2{font-size:min(12cqh,8cqw)}
-.vbx{display:flex;align-items:center;justify-content:center;gap:3cqh;padding:2.6cqh 3cqh;background:#ffffff0d;color:#fff;text-align:left}.vbx.c{flex-direction:column;text-align:center;gap:2cqh}
-.vbx .qr{width:20cqh;padding:1cqh;border-radius:1.2cqh;flex:none;border:0;box-shadow:none}.vbx.c .qr{width:15cqh}.strip .vbx.c .qr{width:min(13cqh,11cqw)}
-.vbt p{font-size:2.7cqh;line-height:1.35;color:var(--soft)}.vbt .vc{color:#fff;font-size:3cqh;font-weight:500;margin-top:.8cqh}.vbt .vc b{display:block;font-size:8cqh;line-height:1;color:var(--sun);font-weight:800;font-style:italic}.vbx:not(.c) .vbt .vc b{display:inline;font-size:7cqh}
-.brand{position:absolute;right:4cqh;bottom:2.2cqh;font-size:2cqh;color:#ffffff66;letter-spacing:.04em;font-style:italic}
-.emp{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:3cqh;text-align:center;font-size:3.4cqh;color:var(--soft);padding:4cqh}.emp .qr{width:34cqh}
-.slb{position:absolute;left:1.6vh;top:1.6vh;z-index:5;background:#0008;color:#fff;border:1px solid #ffffff40;border-radius:99rem;font-size:max(calc(14*var(--u,1px)),.85rem);padding:.2rem 1rem;opacity:.35;transition:opacity .2s}.slb:hover,.slb:focus-visible{opacity:1}
-.cdw{flex:1;min-height:100dvh;display:grid;place-content:center;justify-items:center;text-align:center;background:radial-gradient(circle at 50% 45%,var(--mid),var(--deep) 70%);overflow:hidden}.cdw p{font-size:clamp(2rem,6cqw,5rem);font-weight:800;font-style:italic;color:var(--sun);line-height:1.1}.cdw b{display:block;font-size:min(62vh,42cqw);line-height:1;font-weight:800;font-style:italic;font-variant-numeric:tabular-nums;text-shadow:0 2vh 6vh #0006}.cdw b.go{animation:cdp .9s cubic-bezier(.2,.8,.3,1)}@keyframes cdp{from{transform:scale(1.7);opacity:0}35%{opacity:1}}
-.rvw{flex:1;display:flex;align-items:center;justify-content:center;gap:max(2rem,6cqw);min-height:0}
-.rvp{margin:0;height:min(64vh,46cqw);aspect-ratio:3/4;border-radius:.5rem;overflow:hidden;box-shadow:0 1.2rem 3rem #0008;animation:polin .8s cubic-bezier(.2,.9,.3,1.2);flex:none}.rvp img{width:100%;height:100%;object-fit:cover;display:block}
-.rvk{margin-top:.35em;font-size:clamp(2rem,5cqw,4.4rem);font-weight:800;font-style:italic;color:var(--sun);line-height:1.05;animation:pop .7s .2s backwards}.p1 .rvk{font-size:clamp(2.6rem,7cqw,6.2rem)}.rvn{font-size:clamp(1.3rem,2.6cqw,2.2rem);font-weight:600}
-.rvh{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;--av:1.6em}.rvh span{display:flex;align-items:center;gap:.4rem;background:var(--deep);border-radius:99rem;padding:.15rem .9rem .15rem .25rem;font-size:max(calc(14*var(--u,1px)),.95rem)}
+/* ---- จอใหญ่: ธีมขาว ทรอปิคอล (ตัวแปรสีอยู่ที่นี่ที่เดียว) ---- */
+:root{--t-g1:#2f9e44;--t-g2:#3fa535;--t-g3:#1f7a34;--t-ink2:#2f6b3f;--t-tint:#eef8ef;--t-mint:#b9ecc3;--t-blush:#ffcfe0;--t-pill:#14532dd9;--t-line:#dcecdf;--t-ghost:#f6fbf7;--t-sh:0 .5rem 1.4rem #14532d24;--t-sh2:0 1rem 2.4rem #14532d38;--t-good:#2b8a3e;--t-bad:#e03131}
+@keyframes bob{50%{transform:translateY(-9%)}}@keyframes bob2{50%{transform:translate(7%,-10%)}}@keyframes bobs{50%{transform:translateY(-6%)}}
+@keyframes fin{from{opacity:0;transform:translateY(12%) scale(.9)}}@keyframes pls{50%{transform:scale(1.07);opacity:.75}}
+#app.tw{background:radial-gradient(ellipse at 50% 55%,#fff 0 55%,var(--t-tint));color:var(--ink)}
+.tw #main:has(.trop){background:var(--paper)}
+.tw #bar{background:none;color:var(--ink);position:relative;z-index:3}
+.tw #bar b{font-family:Pacifico,Kanit,cursive;font-style:normal;font-weight:400;color:var(--t-g2);font-size:1.25em}
+.tw .tool{background:var(--t-ghost);color:#6f9a78;border:1px solid var(--t-line);border-radius:99rem;min-height:0;padding:.15rem .9rem;font-weight:400}
+.tw .tool:hover,.tw .tool:focus-visible{background:#e6f4e9;color:#2f7d40}
+.tw :focus-visible{outline-color:var(--ink)}
+.tw #bar #net{color:var(--hot)}
+.tw .stage:not(.trop) .big{background:#e6f4e9;color:#1f6b33;border:1px solid #c7e3cd;border-radius:99rem;box-shadow:none;font-weight:600;font-size:1.15rem;padding:.35rem 1.6rem}
+.tw .stage:not(.trop) .big:hover{background:#d3eed9}.tw .stage:not(.trop) .big:active{transform:none}
+.tw .stage:not(.trop) .big:disabled{background:var(--t-ghost);color:#a9c9b0;border-color:var(--t-line)}
+.tw .stage:not(.trop) .sec{background:var(--t-ghost);color:#5f8f69;border:1px solid var(--t-line);border-radius:99rem;font-weight:400;padding:.35rem 1.2rem}
+.tw .stage:not(.trop) .sec:hover{background:#e6f4e9;color:#2f7d40}
+.tw .stage:not(.trop) .no2,.tw #bar .no2{background:#ffe3ec;color:#a61e4d;border:1px solid #fcc2d7;border-radius:99rem;padding:.35rem 1.3rem}
+.tw .stage:not(.trop) .foot{font-size:max(calc(15*var(--u,1px)),1rem);color:var(--t-ink2)}
+.tw .deco.tl2{left:0;top:0;width:9cqw;transform:scaleX(-1)}.tw .deco.trs{width:9cqw}.tw .deco.brs,.tw .deco.bls{width:17cqw}
+.tw #main.dn .stage{padding-inline:max(calc(16*var(--u,1px)),9.5cqw)}.tw #main.dn .deco.tl2,.tw #main.dn .deco.trs{width:6.5cqw}.tw #main.dn .deco.brs,.tw #main.dn .deco.bls{width:9cqw}.tw .stage>.call{text-align:center}.tw .deco.bls{left:0;bottom:0;transform:scaleX(-1)}.tw .deco.brs{right:0;bottom:0}
+/* ป้าย และ ตัวหนังสือสติกเกอร์ */
+.pill{display:inline-block;background:var(--t-pill);color:#fff;border-radius:99rem;padding:.12em 1em;font-weight:500;font-style:normal;font-size:max(calc(16*var(--u,1px)),1.05rem);line-height:1.5}
+.stk{font-family:Pacifico,Kanit,cursive;font-weight:400;font-style:normal;color:var(--t-g2);-webkit-text-stroke:.24em #fff;paint-order:stroke fill;filter:drop-shadow(0 .07em 0 #14532d30);line-height:1.35;padding:0 .25em;margin:0;text-wrap:balance}
+.stk.th{font-family:Kanit,sans-serif;font-weight:800;font-style:italic;color:var(--t-g3);-webkit-text-stroke-width:.2em;line-height:1.3}
+.fit{white-space:nowrap;text-wrap:nowrap;font-size:calc(var(--fs)*var(--fit,1));max-width:100%}
+.ttl2{font-size:clamp(1.8rem,4.4cqw,3.8rem);text-align:center;align-self:center}.ttl3{font-size:clamp(1.6rem,3.6cqw,3rem);align-self:flex-start}.stk em{font-style:inherit;color:var(--pink)}
+.stage.col{align-items:center;gap:.6rem}.stage.col>.foot{align-self:stretch}.prz{color:#c2255c;font-weight:600}
+.bob .av,.bob.av{animation:bob 3.2s ease-in-out infinite}
+/* รูปท่าโพสวางกระจายบนโต๊ะ */
+.fan{--f:1px;display:flex;justify-content:center;align-items:flex-start}
+.fan figure{margin:0;position:relative;flex:none;border-radius:calc(26*var(--f));overflow:hidden;background:#e3f1e5;box-shadow:0 calc(18*var(--f)) calc(40*var(--f)) #14532d38;width:calc(228*var(--f));height:calc(304*var(--f));animation:fin .9s cubic-bezier(.2,.9,.3,1.12) both;animation-delay:calc(var(--d,0)*130ms + 120ms)}
+.fan img{width:100%;height:100%;object-fit:cover;display:block}
+.fan figcaption{position:absolute;left:calc(14*var(--f));bottom:calc(14*var(--f));background:var(--t-pill);color:#fff;font-size:max(calc(17*var(--f)),calc(13*var(--u,1px)),.7rem);font-weight:500;line-height:1.45;padding:.18em .9em;border-radius:99rem;white-space:nowrap;max-width:calc(100% - 28*var(--f));overflow:hidden;text-overflow:ellipsis}
+.fan .r figcaption,.fan .r2 figcaption{left:auto;right:calc(14*var(--f))}
+.fan .h{width:calc(300*var(--f));height:calc(400*var(--f));rotate:-1deg;z-index:3}
+.fan .l{rotate:-6deg;margin-top:calc(34*var(--f));margin-right:calc(-26*var(--f));z-index:1}
+.fan .r{rotate:4deg;margin-top:calc(22*var(--f));margin-left:calc(-26*var(--f));z-index:2}
+.fan .r2{width:calc(210*var(--f));height:calc(280*var(--f));rotate:8deg;margin-top:calc(52*var(--f));margin-left:calc(-20*var(--f));z-index:1}
+.fan.n2 .h{rotate:-3deg}.fan.n2 .r{width:calc(246*var(--f));height:calc(328*var(--f));rotate:5deg;margin-top:calc(38*var(--f));margin-left:calc(-30*var(--f))}.fan.n1 .h{rotate:-2deg}
+.fan .f0{width:calc(350*var(--f));height:calc(350*var(--f));border-radius:50%;margin-top:calc(20*var(--f));animation-name:fin,bobs;animation-duration:.9s,3.4s;animation-timing-function:cubic-bezier(.2,.9,.3,1.12),ease-in-out;animation-iteration-count:1,infinite;animation-delay:.12s,1.1s}.fan .f0 .av{font-size:calc(350*var(--f))}.fan .f0 .av>span{font-size:.4em}
+/* สไลด์โชว์ แบบ B */
+.slw{position:relative;flex:1;height:100dvh;min-height:0;overflow:hidden;color:var(--ink)}.ssz{position:absolute;inset:0;container-type:size;overflow:hidden}.ssz>*{--k:min(calc(100cqw/1280),calc(100cqh/720))}
+.slw .deco.tl{left:calc(-90*var(--k));top:calc(-70*var(--k));width:calc(520*var(--k))}.slw .deco.tr{right:0;top:0;width:calc(200*var(--k))}.slw .deco.br{right:calc(-20*var(--k));bottom:calc(-30*var(--k));width:calc(300*var(--k))}
+.ssv{position:absolute;left:50%;top:50%;width:calc(1280*var(--k));height:calc(720*var(--k));translate:-50% -50%;z-index:1}
+.sl{position:absolute;inset:0}
+.sli{position:absolute;inset:0;z-index:2;animation:slin .9s ease both}.sli.out{z-index:1;animation:slout .9s ease both}.sli.out figure{animation:none}
+@keyframes slin{from{opacity:0}}@keyframes slout{to{opacity:0;transform:translateY(calc(-14*var(--k)))}}
+.ssh{position:absolute;left:0;right:0;top:calc(30*var(--k));height:calc(124*var(--k));display:flex;justify-content:center;align-items:center;gap:calc(16*var(--k))}
+.ssh .av{font-size:calc(96*var(--k));box-shadow:0 calc(10*var(--k)) calc(24*var(--k)) #14532d33;animation:bob 3s ease-in-out infinite}
+.ssh h2{--fs:calc(92*var(--k));max-width:calc(560*var(--k));flex:0 1 auto}.ssh h2.th{--fs:calc(86*var(--k))}
+.sli .fan{--f:var(--k);position:absolute;left:0;right:0;top:calc(178*var(--k))}
+.bubs{position:absolute;inset:0;z-index:0}
+.bb{position:absolute;display:block;width:var(--av);height:var(--av);opacity:.92;animation:bob2 var(--dur,3s) ease-in-out var(--dl,0s) infinite;transition:opacity .7s,scale .7s}
+.bb.off{opacity:0;scale:.3}.bb .av{font-size:var(--av);box-shadow:0 calc(6*var(--k)) calc(14*var(--k)) #14532d26}.bb .av>span{font-size:.42em}.bb.pop .av{animation:pop .7s}
+.ssq{position:absolute;left:calc(44*var(--k));bottom:calc(34*var(--k));display:flex;align-items:center;gap:calc(12*var(--k));background:#fff;border-radius:calc(22*var(--k));padding:calc(10*var(--k)) calc(18*var(--k)) calc(10*var(--k)) calc(10*var(--k));box-shadow:0 calc(10*var(--k)) calc(26*var(--k)) #14532d26;z-index:3;font-size:calc(17*var(--k));line-height:1.4}
+.ssq .qr{width:calc(86*var(--k));padding:calc(4*var(--k));border-radius:calc(12*var(--k));box-shadow:inset 0 0 0 calc(3*var(--k)) var(--t-g1);flex:none}.ssq b{font-weight:600}
+.ssc{position:absolute;right:calc(56*var(--k));bottom:calc(44*var(--k));width:calc(168*var(--k));height:calc(168*var(--k));border-radius:50%;background:var(--pink);color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;box-shadow:0 calc(14*var(--k)) calc(32*var(--k)) #f0659566;animation:bobs 3.4s ease-in-out infinite;z-index:3;font-size:calc(16*var(--k));line-height:1.3}
+.ssc b{display:block;font-size:calc(62*var(--k));font-weight:800;font-style:italic;line-height:1.05;font-variant-numeric:tabular-nums}.ssc i{font-style:normal}.ssc span:last-child{font-size:calc(18*var(--k));font-weight:500}
+.ssb{position:absolute;left:calc(300*var(--k));right:calc(300*var(--k));bottom:calc(28*var(--k));display:grid;justify-items:center;gap:calc(4*var(--k));z-index:3}
+.ssb p:first-child{display:flex;align-items:center;gap:calc(12*var(--k))}.pac{font-family:Pacifico,cursive;color:var(--t-g1);font-size:calc(26*var(--k));line-height:1.5;white-space:nowrap}
+.alo{display:inline-block;background:var(--pink);color:#fff;font-family:Pacifico,cursive;font-size:calc(17*var(--k));padding:calc(1*var(--k)) calc(16*var(--k)) calc(5*var(--k));border-radius:99rem;rotate:-4deg;box-shadow:0 calc(4*var(--k)) calc(10*var(--k)) #f0659555;white-space:nowrap}
+#ssn{font-size:calc(17*var(--k));color:var(--t-ink2);font-weight:500}
+.slw.none .ssq,.slw.none .ssc{display:none}
+.emp{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:calc(14*var(--k));text-align:center;font-size:calc(26*var(--k));color:var(--ink);padding:calc(40*var(--k))}.emp .qr{width:calc(250*var(--k));padding:calc(12*var(--k));border-radius:calc(22*var(--k));box-shadow:var(--t-sh2),inset 0 0 0 calc(4*var(--k)) var(--t-g1)}.emp .stk{font-size:calc(64*var(--k))}
+.slb{position:absolute;left:1.2vh;top:1.2vh;z-index:6;min-height:0;background:var(--t-ghost);color:#86ad8e;border:1px solid var(--t-line);border-radius:99rem;font-size:max(calc(14*var(--u,1px)),.85rem);padding:.15rem .9rem;opacity:.8;transition:opacity .2s}.slb:hover,.slb:focus-visible{opacity:1;color:#2f7d40}
+/* หน้าทั่วไป */
+.tw .stage{color:var(--ink)}
+.tw .call{color:var(--ink)}.tw .call b{color:var(--pink);font-weight:700}.tw .call small{color:var(--t-ink2)}
+.tw .ready h2:not(.stk){color:var(--t-g3)}.tw .ready>p:not(.pill){font-size:max(calc(18*var(--u,1px)),1.25rem);color:var(--ink)}
+.tw .ready .sub,.tw .sub2{color:var(--t-ink2);font-size:max(calc(16*var(--u,1px)),1.1rem)}
+.big2{font-size:clamp(2.6rem,7.5cqw,6.4rem)}
+.hubw{gap:.7rem}.tw .hubw>.hubs{font-size:1.35rem;color:var(--ink)}.hubw .hubs b{color:var(--pink);font-size:1.5em;font-weight:700;line-height:1}.hubw .pzin{margin-top:.4rem}
+.tw .pzin{color:var(--t-ink2)}.tw .pzin textarea{border:2px solid #cfe6d4;box-shadow:var(--t-sh);color:var(--ink)}
+.tw .wall div{color:var(--ink);position:relative;gap:0;width:calc(var(--av) + 1.8rem)}.tw .wall .av{box-shadow:0 .5rem 1.2rem #14532d2e;animation:bob 3.2s ease-in-out infinite}
+.tw .wall div:nth-child(3n+2) .av{animation-duration:3.7s;animation-delay:-1.2s}.tw .wall div:nth-child(3n) .av{animation-duration:2.9s;animation-delay:-2s}
+.tw .wall u{background:#fff;border-radius:1em;padding:.05em .8em;box-shadow:0 .12em .5em #14532d33;margin-top:-.7em;position:relative;font-weight:600}
+.cnt{display:grid;place-content:center;justify-items:center;text-align:center;flex:none;width:8.6rem;height:8.6rem;border-radius:50%;background:var(--pink);color:#fff;box-shadow:0 .7rem 1.6rem #f0659566;animation:bobs 3.4s ease-in-out infinite;font-size:.95rem;line-height:1.25}.cnt b{display:block;font-size:3.1rem;font-weight:800;font-style:italic;line-height:1.05;font-variant-numeric:tabular-nums}.cnt i{font-style:normal}
+/* คำถาม */
+.tw .top{min-height:6rem}.tw .stage:not(.trop) .foot{justify-content:center}.tw .stage:not(.trop) .foot .sp{display:none}.tw .no{display:inline-block;background:var(--t-pill);color:#fff;border-radius:99rem;padding:.1em .95em;font-weight:500;margin-bottom:.3rem}
+.tw .q{color:var(--ink);font-weight:700}
+.tw .clock{width:7.2rem;height:7.2rem;filter:drop-shadow(0 .4rem .8rem #14532d2e)}.tw .clock strong{color:var(--ink);font-size:2.8rem;font-weight:800;font-style:italic}
+.tw .grid{background:none;padding:.2rem;gap:.9rem;border-radius:0}
+.tw .opt{--oc:var(--t-g1);--ob:#e9f8ec;background:var(--ob);background-image:none;color:var(--ink);border-radius:1.4rem;box-shadow:var(--t-sh);font-weight:600;transition:background-color .3s,transform .3s}
+.tw .grid>.opt:nth-child(2){--oc:#e8890c;--ob:#fff4d1}.tw .grid>.opt:nth-child(3){--oc:#e64980;--ob:#ffe8f0}.tw .grid>.opt:nth-child(4){--oc:#1098ad;--ob:#e1f5f8}
+.tw .opt i{background:var(--oc);color:#fff}
+.tw .opt.on{background:var(--sun);box-shadow:0 0 0 .3rem #fff,0 1rem 2.2rem #f59f0066;transform:scale(1.015);z-index:1}.tw .opt.on i{background:var(--ink);color:var(--sun)}
+.tw .opt.off{background:#f3f6f3;color:#4f7358;box-shadow:0 .2rem .6rem #14532d14}.tw .opt.off i{background:#a3bea9}
+.tw .opt .whoa,.tw .opt.off .whoa{color:var(--ink)}.tw .whoa .av{box-shadow:0 .15rem .4rem #14532d33}
+.tw .note{background:#fff;color:var(--ink);box-shadow:var(--t-sh);border-left:.4rem solid var(--t-g1);border-radius:1rem}
+.tw .tbl li{background:#fff;color:var(--ink);box-shadow:0 .2rem .7rem #14532d1c;border-radius:99rem}
+.tw .tbl b{color:var(--t-g1);font-weight:800;font-style:italic}.tw .tbl .r1{background:var(--sun)}.tw .tbl .r1 b{color:var(--ink)}
+.tw .p{color:var(--t-good)}.tw .m{color:var(--t-bad)}.tw .z{color:#6b8f74}
+/* โพเดียม */
+.tw .pod{gap:1rem;min-height:0}.tw .pod>div{display:flex;flex-direction:column;align-items:center;flex:0 1 15rem}
+.tw .pod .pf{display:block;margin-bottom:.35rem}.tw .pod .av{--av:min(5rem,9vh);margin:0;box-shadow:0 .55rem 1.3rem #14532d33;animation:bob 3.2s ease-in-out infinite}.tw .pod .p1 .av{--av:min(7rem,12vh);animation-delay:-1s}.tw .pod .p3 .av{animation-delay:-2s}
+.tw .pod .p1 .pf{position:relative;isolation:isolate}.tw .pod .p1 .pf::before{content:"";position:absolute;left:50%;top:50%;width:250%;height:250%;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(#ffd43b88 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent 100%);mask:radial-gradient(closest-side,#000 30%,transparent 100%);animation:rot 16s linear infinite;z-index:-1}
+.tw .pod h3{color:var(--ink);font-size:clamp(1.15rem,2.4cqw,2.1rem);line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 .2em}
+.tw .pod p{color:var(--t-ink2);font-weight:500;line-height:1.3;font-size:max(calc(15*var(--u,1px)),1rem)}
+.tw .pod .blk{width:100%;margin-top:.45rem;border:0;border-radius:1.4rem 1.4rem .3rem .3rem;background:var(--t-mint);color:var(--ink);box-shadow:var(--t-sh);display:grid;place-items:center;font-size:min(4.6rem,calc(var(--h)*min(11rem,15vh)*.8));font-weight:800;font-style:italic;line-height:1;height:calc(var(--h)*min(11rem,15vh))}
+.tw .pod .p1 .blk{background:var(--sun)}.tw .pod .p3 .blk{background:var(--t-blush);color:#8f1d48}.tw .pod .p2 .blk{color:#1b5e2c}
+.tw .rest .tbl li{border-radius:99rem}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;--av:1.7em}.chips span{display:flex;align-items:center;gap:.45rem;background:#fff;color:var(--ink);border-radius:99rem;padding:.15rem .95rem .15rem .25rem;box-shadow:0 .2rem .6rem #14532d22;font-size:max(calc(15*var(--u,1px)),1rem);font-weight:500}.chips b{color:var(--t-g1);font-weight:700}
+/* รอบชุด: ผู้เข้ารอบ ตอบคำถาม เฉลย */
+.phd{display:flex;align-items:center;justify-content:center;gap:1rem;min-width:0}.phd .av{font-size:min(5.2rem,10vh);box-shadow:0 .5rem 1.2rem #14532d33;animation:bob 3.2s ease-in-out infinite}.phd h2{--fs:clamp(2rem,5.2cqw,4.6rem);flex:0 1 auto;max-width:60cqw}.phd h2.th{--fs:clamp(1.8rem,4.6cqw,4rem)}
+.pfx{flex:1;min-height:0;display:grid;place-items:center}.pfx .fan{--f:min(calc(46vh/430),calc(62cqw/900))}
+.qaw{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5cqw;align-items:center}
+.qal{display:grid;justify-items:center;gap:.6rem;min-width:0}.qal .phd h2{--fs:clamp(1.6rem,3.6cqw,3.2rem);max-width:36cqw}.qal .phd .av{font-size:min(4rem,8vh)}.qal .fan{--f:min(calc(52vh/440),calc(48cqw/920))}
+.qcard{background:#fff;color:var(--ink);border-radius:1.6rem;padding:1.4rem 1.8rem;box-shadow:var(--t-sh2);font-size:clamp(1.5rem,3.2cqw,2.8rem);font-weight:600;line-height:1.4;animation:pop .5s;position:relative}
+.qcard::before{content:"";position:absolute;left:1.6rem;top:-.55rem;width:3.4rem;height:1.1rem;border-radius:99rem;background:var(--pink);rotate:-4deg}
+.qcard.q{width:min(17rem,30vh);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;justify-self:center;padding:0;background:var(--t-tint);font-family:Kanit,sans-serif;font-size:clamp(5rem,14vh,9rem);font-weight:800;font-style:italic;color:var(--t-g1);-webkit-text-stroke:.12em #fff;paint-order:stroke fill;filter:drop-shadow(0 .05em 0 #14532d30);box-shadow:none}.qcard.q::before{display:none}
+.qar{display:grid;gap:1rem;align-content:center;min-width:0}
+.cdw{flex:1;min-height:100dvh;display:grid;place-content:center;justify-items:center;text-align:center;position:relative;z-index:1;overflow:hidden}
+.cdw p{z-index:1;margin-bottom:1.2rem}.cdw .pill{font-size:clamp(1.3rem,3.2cqw,2.6rem);padding:.1em 1.1em}
+.cdw .ring{position:absolute;left:50%;top:55%;width:min(58vh,41cqw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#f0659522 0 55%,#f0659544 70%,transparent 71%);box-shadow:0 0 0 1.1rem #f0659540,inset 0 0 0 .9rem var(--pink);animation:pls 1s ease-in-out infinite}
+.cdw b{position:relative;display:block;font-size:min(48vh,34cqw);line-height:1.1;font-weight:800;font-style:italic;font-variant-numeric:tabular-nums;color:var(--t-g1);-webkit-text-stroke:.09em #fff;paint-order:stroke fill;filter:drop-shadow(0 .04em 0 #14532d33);padding:0 .15em}
+.cdw b.go{animation:cdp .9s cubic-bezier(.2,.8,.3,1)}@keyframes cdp{from{transform:scale(1.7);opacity:0}35%{opacity:1}}
+.rvt{display:flex;align-items:center;justify-content:center;gap:1.1rem;flex-wrap:nowrap;min-width:0}
+.rvk{position:relative;isolation:isolate;flex:none;width:6.6rem;height:6.6rem;border-radius:50%;background:var(--t-blush);color:#8f1d48;text-align:center;line-height:6.6rem;font-weight:800;font-style:italic;font-size:1.4rem;box-shadow:var(--t-sh2);animation:pop .7s .15s backwards;white-space:nowrap}.rvk b{font-size:3.6rem;font-weight:800;vertical-align:-.12em}
+.r2 .rvk{background:var(--t-mint);color:#1b5e2c}.r1 .rvk{background:var(--sun);color:var(--ink);width:7.6rem;height:7.6rem;line-height:7.6rem}.r1 .rvk b{font-size:4.2rem}
+.r1 .rvk::before{content:"";position:absolute;left:50%;top:50%;width:260%;height:260%;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(#ffd43b88 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent 100%);mask:radial-gradient(closest-side,#000 30%,transparent 100%);animation:rot 16s linear infinite;z-index:-1}
+.rvt .phd h2{max-width:44cqw}.rvn{flex:none;background:var(--pink);color:#fff;border-radius:99rem;padding:.15em 1em;font-size:clamp(1.2rem,2.4cqw,2rem);font-weight:700;box-shadow:0 .4rem 1rem #f0659555;animation:pop .7s .3s backwards;white-space:nowrap}
+.rvx .fan{--f:min(calc(54vh/430),calc(66cqw/900))}.rvx:has(.chips~*) .fan{--f:min(calc(50vh/430),calc(66cqw/900))}
+.tw .ready>p.num{font-size:clamp(4rem,13cqw,10rem);line-height:1.15}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 /* editor */
 .ed{width:100%;max-width:1000px;margin:auto;padding:1.2rem 16px 4rem;font-size:16px}.ed h2{font-size:2rem}.ed>p{color:var(--soft);margin:.3rem 0 1rem;max-width:44em}
@@ -246,7 +338,7 @@ let fxR=0;
 function hush(){cancelAnimationFrame(fxR);const c=$('#fx');c.width=c.width}
 function party(n=140){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const c=$('#fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
- const col=['#ffd43b','#2aabe2','#ffffff','#1a2260','#7ce0a3'],P=Array.from({length:n},()=>({x:Math.random()*c.width,y:-Math.random()*c.height*.6,v:2.5+Math.random()*4,w:7+Math.random()*9,a:Math.random()*6,s:(Math.random()-.5)*.2,c:col[Math.random()*5|0]}));
+ const col=['#ffd43b','#2aabe2','#f06595','#1a2260','#7ce0a3'],P=Array.from({length:n},()=>({x:Math.random()*c.width,y:-Math.random()*c.height*.6,v:2.5+Math.random()*4,w:7+Math.random()*9,a:Math.random()*6,s:(Math.random()-.5)*.2,c:col[Math.random()*5|0]}));
  cancelAnimationFrame(fxR);
  (function f(){x.clearRect(0,0,c.width,c.height);let any=0;for(const p of P){p.y+=p.v;p.a+=p.s;if(p.y<c.height+20)any=1;x.save();x.translate(p.x+Math.sin(p.a)*14,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.w/3,p.w,p.w*.66);x.restore()}
  if(any)fxR=requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
@@ -289,7 +381,7 @@ scene=()=>{let rays='';for(let a=0;a<360;a+=20)rays+=`<path d="M-11-196L0-232 11
  <path d="M-3000 560v-48Q-400 486 120 492T640 500Q1600 520 3640 500v60z" fill="#f3e3c3"/>
  ${palm(634,524,1.3,-1)}${flower(150,528,1)}${flower(560,536,.8,'#fff')}${flower(300,540,.7)}
  <g transform="translate(396 204) scale(1.02)">${mascot('hi')}</g></svg>`};
-const deco=(k,c=k)=>`<svg class="deco ${c}" aria-hidden="true" viewBox="${{tl:'0 0 720 430',tr:'1140 0 140 110',br:'960 440 320 280'}[k]}">${document.getElementById('d'+k.toUpperCase()).textContent}</svg>`,dc3=()=>deco('tr')+deco('br')+deco('br','bl');
+const deco=(k,c=k)=>`<svg class="deco ${c}" aria-hidden="true" viewBox="${{tl:'0 0 720 430',tr:'1140 0 140 110',br:'960 440 320 280'}[k]}">${document.getElementById('d'+k.toUpperCase()).textContent}</svg>`,dcs=()=>deco('tr','tr trs')+deco('tr','tl2')+deco('br','brs')+deco('br','bls');
 const fg=m=>fig(m).replace('<svg ','<svg class="fig" ');
 
 /* ================= ช่องทางส่งข้อมูล ================= */
@@ -448,22 +540,32 @@ function Host(BASE,KEY){
    all:pre=>o().then(db=>new Promise(ok=>{const out={},r=db.transaction('px').objectStore('px').openCursor(IDBKeyRange.bound(pre,pre+'\uffff'));r.onsuccess=()=>{const c=r.result;if(c){out[c.key]=c.value;c.continue()}else ok(out)};r.onerror=()=>ok(out)})).catch(()=>({}))}})();
  function loadPx(){for(const k in PX)delete PX[k];const room=G.room;IDB.all(room+'|').then(o=>{if(!G||G.room!==room)return;for(const[k,v]of Object.entries(o)){const[,t,i]=k.split('|');if(okPx(v))(PX[t]??=[])[+i]=v}P().forEach(p=>p.px=[1,2,3,4].map(i=>PX[p.t]?.[i]?.length||0));cast();if(G.ph==='ss')ssShow(true)})}
  const nv1=()=>P().filter(p=>p.v1).length;
- function count1(){const a=nv1(),n=P().length;document.querySelectorAll('.g1a').forEach(e=>e.textContent=a);document.querySelectorAll('.g1b').forEach(e=>e.textContent=n);const v=$('.vob');if(v)v.textContent=`โหวตชุดเปิดอยู่ · โหวตแล้ว ${a} คน`}
+ function count1(){const a=nv1(),n=P().length;document.querySelectorAll('.g1a').forEach(e=>e.textContent=a);document.querySelectorAll('.g1b').forEach(e=>e.textContent=n);document.querySelectorAll('.vmx').forEach(e=>e.textContent=vmax1());const v=$('.vob');if(v)v.textContent=`โหวตชุดเปิดอยู่ · โหวตแล้ว ${a} คน`}
  /* ---- สไลด์โชว์ ---- */
  let ssT=0,ssK=0,qaT=0,qK=0,qrC=['',''];
  const qrU=()=>{const u=url();if(qrC[0]!==u)qrC=[u,qr(u)];return qrC[1]};
  const ssStop=()=>{clearInterval(ssT);ssT=0};
- function slide(p,k,n){const x=[1,2,3,4].filter(i=>PX[p.t]?.[i]),rest=x.slice(1),m=rest.length,im=i=>`<figure><img src="${PX[p.t][i]}" alt=""><figcaption>${POSE[i]}</figcaption></figure>`;
-  const vb=c=>`<div class="vbx ${c}">${G.vo?`<div class="qr">${qrU()}</div><div class="vbt"><p>เลือกชุดที่ชอบในมือถือได้ ${vmax1()} คน</p><p class="vc">โหวตแล้ว <b class="g1a">${nv1()}</b> จาก <span class="g1b">${P().length}</span> คน</p></div>`:'<div class="vbt"><p class="vc">ปิดโหวตรอบแรกแล้ว</p></div>'}</div>`;
-  return `<div class="hero">${x.length?`<img src="${PX[p.t][x[0]]}" alt="${esc(p.name)} ${POSE[x[0]]}"><span class="cap">${POSE[x[0]]}</span>`:`<div class="h0">${okImg(p.img)?`<img class="bg" src="${p.img}" alt="">`:''}${av(p)}</div>`}</div>
-   <div class="rt">${m?`<div class="strip">${rest.map(im).join('')}${m<3?vb(m===2?'c':''):''}</div>`:''}<div class="inf ${m?'':'tall'}"><div class="nmb">${x.length?av(p):''}<div><h2>${esc(p.name)}</h2><p>คนที่ ${k+1} จาก ${n}</p></div></div>${m===3||!m?vb(m===3?'c':''):''}<p class="brand">ONE JK New Year Party · Aloha 2027</p></div></div>`}
+ const th=t=>/[\u0E00-\u0E7F]/.test(t)?' th':'',stk=(t,c='',g='h2')=>`<${g} class="stk${th(t)} ${c}">${esc(t)}</${g}>`;
+ const hasPx=p=>[1,2,3,4].some(i=>PX[p.t]?.[i]),phd=(p,f=hasPx(p))=>`<div class="phd">${f?av(p):''}${stk(p.name,'fit')}</div>`;
+ function fan(p){const x=[1,2,3,4].filter(i=>PX[p.t]?.[i]),n=x.length;
+  if(!n)return `<div class="fan n0"><figure class="f0">${okImg(p.img)?`<img src="${p.img}" alt="${esc(p.name)}">`:av(p)}</figure></div>`;
+  const[h,...r]=x,o=n===1?[[h,'h']]:n===2?[[h,'h'],[r[0],'r']]:n===3?[[r[0],'l'],[h,'h'],[r[1],'r']]:[[r[0],'l'],[h,'h'],[r[1],'r'],[r[2],'r2']];
+  return `<div class="fan n${n}">${o.map(([i,c],j)=>`<figure class="${c}" style="--d:${c==='h'?0:j+1}"><img src="${PX[p.t][i]}" alt="${esc(p.name)} ${POSE[i]}"><figcaption>${POSE[i]}</figcaption></figure>`).join('')}</div>`}
+ function fit(r=main){r.querySelectorAll('.fit').forEach(e=>{e.style.removeProperty('--fit');const c=e.clientWidth,w=e.scrollWidth;if(c&&w>c+1)e.style.setProperty('--fit',(c/w*.97).toFixed(3))})}
+ document.fonts?.addEventListener?.('loadingdone',()=>fit());addEventListener('resize',()=>fit());
+ const slide=p=>`<div class="ssh">${hasPx(p)?av(p):''}${stk(p.name,'fit')}</div>${fan(p)}`;
+ /* ฟองหน้าเพื่อน: ตำแหน่งในกรอบ 1280x720 (ซ้าย บน เส้นผ่านศูนย์กลาง) */
+ const SLOT=[[1000,56,72],[1150,178,66],[1200,300,52],[1134,378,62],[1202,438,40],[52,236,56],[24,330,46],[96,392,64],[34,474,52],[124,506,40],[300,612,50],[372,668,34],[890,616,60],[968,560,40],[1050,108,42]];
+ function ssBub(L,k){const e=$('.bubs');if(!e)return;const S=SLOT.length,n=L.length;
+  if(!e.children.length)e.innerHTML=SLOT.map(([x,y,d],i)=>`<span class="bb off" style="left:calc(${x}*var(--k));top:calc(${y}*var(--k));--av:calc(${d}*var(--k));--dur:${(2.6+i*.37%2.6).toFixed(2)}s;--dl:-${(i*.71%3).toFixed(2)}s"></span>`).join('');
+  [...e.children].forEach((b,i)=>{const c=[];for(let j=i;j<n;j+=S)if(j!==k)c.push(j);const p=c.length?L[c[Math.floor((ssK+i)/S)%c.length]]:null,key=p?p.t+'|'+(p.img?.length||0):'';
+   if(b.dataset.k===key)return;b.dataset.k=key;if(!p)return b.classList.add('off');b.innerHTML=av(p);b.classList.remove('off','pop');void b.offsetWidth;b.classList.add('pop')})}
  function ssShow(stay){const el=$('#sl');if(view!=='game'||G?.ph!=='ss'||!el){ssStop();return}
-  const L=P().sort((a,b)=>a.j-b.j);if(!L.length){el.querySelectorAll('.sli').forEach(x=>x.remove());if(!el.querySelector('.emp'))el.insertAdjacentHTML('afterbegin',`<div class="emp"><div class="qr">${qrU()}</div><p>ยังไม่มีใครลงทะเบียน สแกน QR ลงทะเบียนแล้วใส่รูปโชว์ชุด</p></div>`);return}
-  el.querySelector('.emp')?.remove();if(!stay)ssK++;const k=ssK%L.length,d=document.createElement('div');d.className='sli';d.innerHTML=slide(L[k],k,L.length);
-  el.querySelectorAll('.sli').forEach(x=>{if(stay)x.remove();else{x.classList.add('out');setTimeout(()=>x.remove(),1100)}});el.prepend(d)}
- function slides(t){const p=byT(t);if(!p)return [];const x=[1,2,3,4].filter(i=>PX[p.t]?.[i]),o=[];if(okImg(p.img)||!x.length)o.push({p,u:okImg(p.img)?p.img:'',i:0});for(const i of x)o.push({p,u:PX[p.t][i],i});return o}
- function qaTick(){const e=$('#ssp');if(view!=='game'||G?.ph!=='qa'||!e){clearInterval(qaT);qaT=0;return}
-  const L=slides(G.fin[G.qi]);if(!L.length)return;const x=L[qK++%L.length],pol=$('#pol');e.className='polp '+(x.i?'':'sq');e.innerHTML=x.u?`<img src="${x.u}" alt="">`:av(x.p);pol.style.setProperty('--rot',((qK%5)-2)*1.1+'deg');pol.classList.remove('in');void pol.offsetWidth;pol.classList.add('in')}
+  const L=P().sort((a,b)=>a.j-b.j),nn=$('#ssn');el.closest('.slw').classList.toggle('none',!L.length);
+  if(!L.length){el.querySelectorAll('.sli').forEach(x=>x.remove());if(!el.querySelector('.emp'))el.insertAdjacentHTML('afterbegin',`<div class="emp"><div class="qr">${qrU()}</div><p class="stk">Aloha!</p><p>ยังไม่มีใครลงทะเบียน สแกน QR ลงทะเบียนแล้วใส่รูปโชว์ชุด</p></div>`);ssBub(L,-1);if(nn)nn.textContent='';return}
+  el.querySelector('.emp')?.remove();if(!stay)ssK++;const k=ssK%L.length,d=document.createElement('div');d.className='sli';d.innerHTML=slide(L[k]);
+  el.querySelectorAll('.sli').forEach(x=>{if(stay)x.remove();else if(!x.classList.contains('out')){x.classList.add('out');setTimeout(()=>x.remove(),900)}});el.prepend(d);fit(d);
+  if(nn)nn.textContent=`คนที่ ${k+1} จาก ${L.length}`;ssBub(L,k)}
  const mkTh=(p,big)=>{const k=big?'th2':'th';if(p[k]||!okImg(p.img))return Promise.resolve();return new Promise(ok=>{const i=new Image;i.onload=()=>{const z=big?176:80,c=document.createElement('canvas');c.width=c.height=z;c.getContext('2d').drawImage(i,0,0,z,z);p[k]=c.toDataURL('image/jpeg',.72);ok()};i.onerror=ok;i.src=p.img})};
  let thAt=0;async function sendTh(){if(!link||!G||Date.now()-thAt<2500)return;thAt=Date.now();const big=G.ph==='v2',k=big?'th2':'th',L=big?G.cand.map(byT).filter(Boolean):P();await Promise.all(L.map(p=>mkTh(p,big)));const E=L.filter(p=>p[k]).map(p=>[p.t,[p.img.length,p[k]]]),n=big?2:6;for(let i=0;i<E.length;i+=n)link?.send(Object.fromEntries(E.slice(i,i+n)),'th')}
  /* ---- รูปย่อสำหรับหน้าดูรูปในมือถือ ---- */
@@ -481,7 +583,7 @@ function Host(BASE,KEY){
   return{room:G.room,ph:G.ph,at:Date.now(),r1,r2}}
  async function sendPeek(){if(DEMO||!KEY||!link||!G)return;pkAt=Date.now();try{pkKey??=await crypto.subtle.importKey('raw',b64(KEY),'AES-GCM',false,['encrypt']);const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},pkKey,new TextEncoder().encode(JSON.stringify(tally()))));link?.send({iv:u64(iv),ct:u64(ct)},'pk')}catch{}}
  const peekSoon=()=>{if(DEMO||pkT)return;pkT=setTimeout(()=>{pkT=0;sendPeek()},Math.max(0,2000-(Date.now()-pkAt)))};
- function count2(){const e=$('#got');if(e)e.textContent=`${P().filter(p=>p.v).length} จาก ${P().length}`}
+ function count2(){const e=$('#got'),m=$('#gotn');if(e)e.textContent=P().filter(p=>p.v).length;if(m)m.textContent=P().length}
  function pub(){const x=cur(),s={out:(G.kickT||[]).slice(-40),ph:G.ph,rt:Q.rounds[G.ri]?.t||'',pt:[Q.plus,Q.minus],got:[],l:(G.ph==='lobby'?P():ranks()).map(p=>[p.t,p.name,p.s,p.d||0,p.r||0,p.a?1:0,p.img?.length||0,(p.px||[]).join('.'),p.vq||0])};
   if(G.vo)s.vo={id:G.vid,max:vmax1(),got:P().filter(p=>p.v1).map(p=>p.t)};if(G.ph==='qa')s.qa=G.fin[G.qi];
   if(x&&G.ph!=='lobby'){s.id=G.id;s.n=G.i+1;s.m=G.qs.length}
@@ -542,47 +644,53 @@ function Host(BASE,KEY){
  /* ---- หน้าจอ ---- */
  const url=()=>location.origin+location.pathname+'#j='+G.room;
  function qr(t){const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return `<svg viewBox="-1 -1 ${n+2} ${n+2}" role="img" aria-label="QR เข้าร่วมเกม" shape-rendering="crispEdges"><path d="${d}" fill="#10183f"/></svg>`}
- const clock=`<div class="clock" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#ffd43b" stroke="#075158" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="45" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="283" transform="rotate(-90 50 50)"/></svg><strong id="sec"></strong></div>`;
+ const clock=`<div class="clock" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#fff" stroke="#e3f3e6" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="45" fill="none" stroke="#f06595" stroke-width="10" stroke-linecap="round" stroke-dasharray="283" transform="rotate(-90 50 50)"/></svg><strong id="sec"></strong></div>`;
  const head=x=>`<div><p class="no">${esc(Q.rounds[G.ri]?.t)} · ข้อ ${G.i+1} จาก ${G.qs.length}</p><h2 class="q">${esc(x.q)}</h2></div>`;
  function table(a,d=true){const n=a.length,c=d?(n<=8?1:n<=18?2:3):Math.min(4,Math.ceil(n/6)),rows=Math.ceil(n/c),fs=Math.min(1.9,24/Math.max(rows,1)/1.75);
   return `<ol class="tbl" style="grid-template-rows:repeat(${rows},auto);--fs:max(.85rem,${fs.toFixed(2)}rem)">${a.map((p,i)=>`<li class="${p.r===1&&d?'r1':''}" style="animation-delay:${Math.min(i*40,700)}ms"><b>${p.r}</b>${av(p)}<u>${esc(p.name)}</u><em class="${cls(p.d)}">${d?sg(p.d):''}</em><strong>${p.s}</strong></li>`).join('')}</ol>`}
+ const podium=(o,f)=>`<div class="pod">${o.map(p=>`<div class="p${p.r}"><span class="pf">${av(p)}</span><h3>${esc(p.name)}</h3><p>${f(p)}</p><div class="blk" style="--h:${[1,.66,.42][p.r-1]??.42}">${p.r}</div></div>`).join('')}</div>`;
  const V={
   lobby(){const L=P();return `${deco('tl')}${deco('tr')}${deco('br')}<div class="stage trop"><div class="lobby"><div class="side"><h1 style="line-height:0"><svg class="ttl" viewBox="0 -36 640 272" role="img" aria-label="ONE JK New Year Party Aloha 2027"><text x="30" y="46" font-family="Kanit,sans-serif" font-weight="800" font-style="italic" font-size="64" letter-spacing="1" fill="#14532d" opacity=".2" stroke="#14532d" stroke-width="20" stroke-linejoin="round" transform="translate(0 7)">ONE JK</text><text x="30" y="46" font-family="Kanit,sans-serif" font-weight="800" font-style="italic" font-size="64" letter-spacing="1" fill="#0f5132" stroke="#fff" stroke-width="20" stroke-linejoin="round" paint-order="stroke">ONE JK</text><text x="22" y="150" font-family="Pacifico,cursive" font-size="86" fill="#14532d" opacity=".2" stroke="#14532d" stroke-width="26" stroke-linejoin="round" transform="translate(0 9)">New Year Party</text><text x="22" y="150" font-family="Pacifico,cursive" font-size="86" fill="#3fa535" stroke="#fff" stroke-width="26" stroke-linejoin="round" paint-order="stroke">New Year Party</text><g transform="rotate(-5 492 204)"><rect x="386" y="178" width="212" height="52" rx="26" fill="#14532d" opacity=".2" transform="translate(0 6)"/><rect x="386" y="178" width="212" height="52" rx="26" fill="#f06595" stroke="#fff" stroke-width="8"/><text x="492" y="215" text-anchor="middle" font-family="Pacifico,cursive" font-size="30" fill="#fff">Aloha 2027</text></g></svg></h1><div class="reg"><div class="qr">${qr(url())}</div><p>${L.length?`<b>ลงทะเบียนแล้ว</b><strong>${L.length}</strong>คน`:'<b>Aloha!</b>'}<small>สแกนลงทะเบียนเล่นเกม${G.vo?`<br><span class="vob">โหวตชุดเปิดอยู่ · โหวตแล้ว ${P().filter(p=>p.v1).length} คน</span>`:''}${DEMO?'<br>ตัวอย่าง QR ของจริงสแกนได้ตอนขึ้นเว็บ':''}</small></p></div></div>
    <div class="arena" id="arena">${L.map(p=>`<button class="bub" data-a="kick" data-t="${esc(p.t)}" aria-label="${esc(p.name)}">${av(p)}<u>${esc(p.name)}</u></button>`).join('')||'<p class="empty">หน้าของทุกคนจะลอยขึ้นมาตรงนี้</p>'}</div></div>
    <div class="foot">${btn('hub','โหวตชุด','big')}${btn('quiz','แฟนพันธุ์แท้','big',L.length?'':'disabled')}${DEMO?'':btn('link','คัดลอกลิงก์เข้าเกม','gh')}${btn('snd',snd?'ปิดเสียง':'เปิดเสียง','gh')}${btn('bgm','เพลงในเกม: '+(bgm?'เปิด':'ปิด'),'gh')}${document.fullscreenEnabled?btn('full','เต็มจอ','gh'):''}${btn('home','ออก','gh')}<span id="cp" role="status"></span><span id="net" role="status">${online?'':'กำลังเชื่อมต่อ'}</span>${(k=>k?`<span class="sp"></span><span role="alert">เอา “${esc(k.name)}” ออก? เขากลับเข้ามาได้โดยเปลี่ยนรูปใหม่</span>${btn('kickyes','เอาออก','no2')}${btn('kickno','ไม่เอาออก')}`:'')(ask[0]==='k'&&L.find(p=>'k'+p.t===ask))}</div></div>`},
   hub(){const n=P().length,c=ask==='vc',r=ask==='rs',pk=DEMO?'':btn('peek','คัดลอกลิงก์ดูผลโหวต (ส่วนตัว)','gh');
-   return `${dc3()}<div class="stage"><div class="ready hubw"><p class="call"><b>โหวตชุดฮาวายเด็ดสุด</b></p><h2>${G.vo?'เปิดโหวตอยู่':'ปิดโหวตรอบแรกแล้ว'}</h2>
-   <p class="hubs">${G.vo?`โหวตแล้ว <b class="g1a">${nv1()}</b> จาก <span class="g1b">${n}</span> คน · เลือกได้คนละ ${vmax1()} คน เปลี่ยนได้จนกว่าจะปิดโหวต`:`ผู้เข้ารอบ <b>${(G.fin||[]).length}</b> คน`}</p>
-   <p style="color:var(--soft)">สไลด์โชว์เปิดทิ้งไว้ระหว่างทานข้าว · ปิดโหวตแล้วคัด 5 คนเข้ารอบ · ตอบคำถาม · โหวตตัดสินคนละ 1 เสียง · เฉลยที่ 3 2 1</p>
+   return `<div class="stage"><div class="ready hubw"><p class="pill">โหวตชุดฮาวายเด็ดสุด</p>${stk(G.vo?'เปิดโหวตอยู่':'ปิดโหวตรอบแรกแล้ว','big2')}
+   <p class="hubs">${G.vo?`โหวตแล้ว <b class="g1a">${nv1()}</b> จาก <span class="g1b">${n}</span> คน · เลือกได้คนละ <span class="vmx">${vmax1()}</span> คน เปลี่ยนได้จนกว่าจะปิดโหวต`:`ผู้เข้ารอบ <b>${(G.fin||[]).length}</b> คน`}</p>
+   <p class="sub">สไลด์โชว์เปิดทิ้งไว้ระหว่างทานข้าว · ปิดโหวตแล้วคัด 5 คนเข้ารอบ · ตอบคำถาม · โหวตตัดสินคนละ 1 เสียง · เฉลยที่ 3 2 1</p>
    <label class="pzin">คำถามรอบตอบคำถาม บรรทัดละ 1 คำถาม ระบบจะสุ่มให้ผู้เข้ารอบทีละคน<textarea id="pqs" rows="4">${esc(LS.get('ojk-pq')||PQ.join('\n'))}</textarea></label></div>
    <div class="foot" style="justify-content:center">${G.vo?btn('ss','สไลด์โชว์','big')+(c?`<span role="alert">ปิดแล้วเปิดโหวตรอบแรกใหม่ไม่ได้ ยืนยันไหม</span>${btn('vclose','ยืนยัน ปิดโหวต','no2')}${btn('vcno','ยกเลิก')}`:btn('vcask','ปิดโหวต ประกาศผู้เข้ารอบ','big',n>=2?'':'disabled'))
     :(G.f2?btn('go2','ไปต่อ: '+F2[G.f2],'big'):'')+btn('ss','สไลด์โชว์')+(r?`<span role="alert">ล้างผลโหวตทั้งหมด เริ่มรอบแรกใหม่ ยืนยันไหม</span>${btn('g2reset','ยืนยัน เริ่มใหม่','no2')}${btn('vcno','ยกเลิก')}`:btn('rsask','เริ่มโหวตใหม่ทั้งหมด'))}
     ${btn('again','กลับหน้ารวม')}${pk}<span id="cp" role="status"></span>${G.vo&&n<2?'<span>ต้องมีอย่างน้อย 2 คนถึงจะปิดโหวตได้</span>':''}</div></div>`},
-  ss(){return `<div class="slw"><div class="sl" id="sl"></div><button class="slb" data-a="hub" aria-label="กลับหน้าโหวตชุด">กลับ</button></div>`},
-  qa(){const F=G.fin.map(byT).filter(Boolean);if(G.qi>=F.length)G.qi=Math.max(0,F.length-1);const p=F[G.qi],last=G.qi>=F.length-1;if(!p)return `<div class="stage"><div class="ready"><h2>ไม่มีผู้เข้ารอบ</h2></div><div class="foot" style="justify-content:center">${btn('hub','หน้าโหวตชุด','big')}</div></div>`;return `<div class="stage"><div class="ssw"><figure class="pol" id="pol"><div class="polp" id="ssp"></div><figcaption id="ssn">${esc(p.name)}</figcaption></figure><div class="ssi" style="max-width:46cqw"><p class="call"><b>รอบตอบคำถาม · คนที่ ${G.qi+1} จาก ${F.length}</b></p>${G.qq?`<div class="qcard">${esc(G.qq)}</div>`:'<div class="qcard q">?</div>'}</div></div><div class="foot" style="justify-content:center">${G.qq?btn(last?'g2final':'qanext',last?'เริ่มโหวตรอบตัดสิน':'คนถัดไป','big')+btn('qadraw','สุ่มคำถามใหม่'):btn('qadraw','สุ่มคำถาม','big')}${btn('hub','หน้าโหวตชุด')}</div></div>`},
+  ss(){const n=P().length;return `<div class="slw"><div class="ssz">${deco('tl')}${deco('tr')}${deco('br')}<div class="ssv"><div class="bubs" aria-hidden="true"></div><div class="sl" id="sl"></div>
+   <div class="ssq"><div class="qr">${qrU()}</div><p>${G.vo?`<b>สแกนโหวตชุด</b><br>เลือกได้ <span class="vmx">${vmax1()}</span> คน`:'<b>ปิดโหวตรอบแรกแล้ว</b><br>สแกนเข้าร่วมเกม'}</p></div>
+   ${G.vo?`<div class="ssc" role="status"><span>โหวตแล้ว</span><b class="g1a">${nv1()}</b><span>จาก <i class="g1b">${n}</i> คน</span></div>`:''}
+   <div class="ssb"><p><span class="pac">ONE JK New Year Party</span><span class="alo">Aloha 2027</span></p><p id="ssn"></p></div></div>
+   <button class="slb" data-a="hub" aria-label="กลับหน้าโหวตชุด">กลับ</button></div></div>`},
+  qa(){const F=G.fin.map(byT).filter(Boolean);if(G.qi>=F.length)G.qi=Math.max(0,F.length-1);const p=F[G.qi],last=G.qi>=F.length-1;if(!p)return `<div class="stage"><div class="ready">${stk('ไม่มีผู้เข้ารอบ','big2')}</div><div class="foot" style="justify-content:center">${btn('hub','หน้าโหวตชุด','big')}</div></div>`;
+   return `<div class="stage"><div class="qaw"><div class="qal"><p class="pill">รอบตอบคำถาม · คนที่ ${G.qi+1} จาก ${F.length}</p>${phd(p)}${fan(p)}</div><div class="qar">${G.qq?`<div class="qcard">${esc(G.qq)}</div>`:'<div class="qcard q">?</div>'}</div></div><div class="foot" style="justify-content:center">${G.qq?btn(last?'g2final':'qanext',last?'เริ่มโหวตรอบตัดสิน':'คนถัดไป','big')+btn('qadraw','สุ่มคำถามใหม่'):btn('qadraw','สุ่มคำถาม','big')}${btn('hub','หน้าโหวตชุด')}</div></div>`},
   v2(){return V.vote()},
-  vote(){const L=G.cand.map(byT).filter(Boolean),n=L.length,c=ask==='v2c';return `<div class="stage"><h2 style="font-size:clamp(1.8rem,4.6cqw,4rem);text-align:center">รอบตัดสิน ใครคือที่หนึ่ง</h2><p style="text-align:center;font-size:1.25rem;color:var(--soft)">เลือกในมือถือได้ 1 คน เปลี่ยนใจได้จนกว่าจะปิดโหวต ห้ามโหวตตัวเอง</p><div class="wall" style="--av:min(${n<=5?11:8}rem,${n<=5?17:15}cqw)">${L.map(p=>`<div>${av(p)}<u>${esc(p.name)}</u></div>`).join('')}</div><div class="foot"><p class="call">โหวตแล้ว <b id="got"></b> คน</p><span class="sp"></span>${c?`<span role="alert">ปิดแล้วโหวตต่อไม่ได้ ยืนยันไหม</span>${btn('vclose','ยืนยัน ปิดโหวต','no2')}${btn('vcno','ยกเลิก')}`:btn('v2ask','ปิดโหวต','big')}</div></div>`},
-  fin(){const F=G.fin.map(byT).filter(Boolean),n=F.length;if(G.fi<n){const p=F[G.fi];return `<div class="stage"><div class="ready"><p class="call"><b>ผู้เข้ารอบคนที่ ${G.fi+1} จาก ${n}</b></p><span style="--av:min(44vh,40cqw);display:contents">${av(p)}</span><h2>${esc(p.name)}</h2><p style="font-size:1.3rem">ออกมาโชว์ชุดหน้างานหน่อย</p></div><div class="foot" style="justify-content:center">${btn('finnext',G.fi<n-1?'คนถัดไป':'ดูผู้เข้ารอบทั้งหมด','big')}</div></div>`}
-   return `<div class="stage"><h2 style="font-size:clamp(1.8rem,4.6cqw,4rem);text-align:center">ผู้เข้ารอบตัดสิน <span style="color:var(--sun)">${n}</span> คน</h2><div class="wall" style="--av:min(${n<=5?11:8}rem,${n<=5?17:15}cqw)">${F.map(p=>`<div>${av(p)}<u>${esc(p.name)}</u></div>`).join('')}</div><div class="foot" style="justify-content:center">${btn('qastart','เข้าสู่รอบตอบคำถาม','big')}${btn('g2final','ข้ามไปโหวตรอบตัดสิน')}${btn('hub','หน้าโหวตชุด')}</div></div>`},
+  vote(){const L=G.cand.map(byT).filter(Boolean),n=L.length,c=ask==='v2c';return `<div class="stage"><h2 class="stk th ttl2">รอบตัดสิน ใครคือที่หนึ่ง</h2><p class="sub2" style="text-align:center">เลือกในมือถือได้ 1 คน เปลี่ยนใจได้จนกว่าจะปิดโหวต ห้ามโหวตตัวเอง</p><div class="wall" style="--av:min(${n<=5?10:7.5}rem,${n<=5?16:14}cqw,${n<=5?30:22}vh)">${L.map(p=>`<div>${av(p)}<u>${esc(p.name)}</u></div>`).join('')}</div><div class="foot"><div class="cnt" role="status"><span>โหวตแล้ว</span><b id="got">0</b><span>จาก <i id="gotn">${P().length}</i> คน</span></div><span class="sp"></span>${c?`<span role="alert">ปิดแล้วโหวตต่อไม่ได้ ยืนยันไหม</span>${btn('vclose','ยืนยัน ปิดโหวต','no2')}${btn('vcno','ยกเลิก')}`:btn('v2ask','ปิดโหวต','big')}</div></div>`},
+  fin(){const F=G.fin.map(byT).filter(Boolean),n=F.length;if(G.fi<n){const p=F[G.fi];return `<div class="stage col"><p class="pill">ผู้เข้ารอบคนที่ ${G.fi+1} จาก ${n}</p>${phd(p)}<div class="pfx">${fan(p)}</div><p class="sub2">ออกมาโชว์ชุดหน้างานหน่อย</p><div class="foot" style="justify-content:center">${btn('finnext',G.fi<n-1?'คนถัดไป':'ดูผู้เข้ารอบทั้งหมด','big')}</div></div>`}
+   return `<div class="stage"><h2 class="stk th ttl2">ผู้เข้ารอบตัดสิน <em>${n}</em> คน</h2><div class="wall" style="--av:min(${n<=5?10:7.5}rem,${n<=5?16:14}cqw,${n<=5?32:24}vh)">${F.map(p=>`<div>${av(p)}<u>${esc(p.name)}</u></div>`).join('')}</div><div class="foot" style="justify-content:center">${btn('qastart','เข้าสู่รอบตอบคำถาม','big')}${btn('g2final','ข้ามไปโหวตรอบตัดสิน')}${btn('hub','หน้าโหวตชุด')}</div></div>`},
   rv(){const k=Math.min(3,G.res.length),pl=r=>k-r+1;
-   if(G.cdEnd)return `<div class="cdw"><p>เฉลยที่ ${pl(G.rs+1)}</p><b id="cdn" aria-live="off">${Math.max(1,Math.ceil((G.cdEnd-Date.now())/1000))}</b></div>`;
+   if(G.cdEnd)return `<div class="cdw"><div class="ring" aria-hidden="true"></div><p class="pill">เฉลยที่ ${pl(G.rs+1)}</p><b id="cdn" aria-live="off">${Math.max(1,Math.ceil((G.cdEnd-Date.now())/1000))}</b></div>`;
    const nx=G.rs<k?btn('rvgo','เฉลยที่ '+pl(G.rs+1),'big'):btn('rvpod','ดูโพเดียม','big');
-   if(!G.rs){const F=G.res.map(x=>byT(x.t)||x),n=F.length;return `${dc3()}<div class="stage"><div class="ready"><p class="call"><b>ปิดโหวตรอบตัดสินแล้ว</b></p><h2>พร้อมเฉลย</h2><p style="font-size:1.3rem">ผู้เข้ารอบ ${n} คน · ประกาศที่ ${[3,2,1].slice(3-k).join(' ')} ตามลำดับ</p><div class="wall" style="--av:min(${n<=5?8:6}rem,13cqw);flex:none">${F.map(p=>`<div>${av(p)}<u>${esc(p.name)}</u></div>`).join('')}</div></div><div class="foot" style="justify-content:center">${nx}${btn('hub','หน้าโหวตชุด')}</div></div>`}
-   const r=pl(G.rs),x=G.res[r-1],p=byT(x.t)||x,ps=[1,2,3,4].find(i=>PX[x.t]?.[i]),prev=G.res.slice(r,k).map((y,i)=>({...(byT(y.t)||y),name:y.name,r:r+i+1}));
-   return `<div class="stage"><div class="rvw ${r===1?'p1':''}">${ps?`<figure class="rvp"><img src="${PX[x.t][ps]}" alt="${esc(x.name)}"></figure>`:''}<div class="who1 win" style="--av:${ps?'min(26vh,17cqw)':'min(40vh,30cqw)'}">${av(p)}<p class="rvk">ที่ ${r}</p><u>${esc(x.name)}</u><p class="rvn">${x.n2} โหวต</p></div></div>${prev.length?`<p class="rvh">${prev.map(y=>`<span>${av(y)} ที่ ${y.r} ${esc(y.name)}</span>`).join('')}</p>`:''}<div class="foot" style="justify-content:center">${nx}${btn('hub','หน้าโหวตชุด')}</div></div>`},
-  pod2(){const R=G.res.map((x,i)=>({...(byT(x.t)||{}),t:x.t,name:x.name,r:i+1,n2:x.n2})),top=R.slice(0,3),o=top.length===3?[top[1],top[0],top[2]]:top.length===2?[top[1],top[0]]:top,h=[1,.66,.42];
-   return `<div class="stage"><h2 style="font-size:clamp(1.7rem,4.4cqw,3.6rem);text-align:center">ชุดฮาวายเด็ดสุดแห่งปี</h2><div class="pod">${o.map(p=>`<div class="p${p.r}">${av(p)}<h3>${esc(p.name)}</h3><p>${p.n2} โหวต</p><div class="blk panel" style="height:calc(${h[p.r-1]}*min(11rem,15vh))">${p.r}</div></div>`).join('')}</div>${R.length>3?`<p style="text-align:center;color:var(--soft);font-size:1.1rem">${R.slice(3).map(p=>`ที่ ${p.r} ${esc(p.name)} ${p.n2} โหวต`).join(' · ')}</p>`:''}<div class="foot" style="justify-content:center">${btn('again','กลับหน้ารวม','big')}${btn('boom','ฉลองอีกที')}${btn('hub','หน้าโหวตชุด')}</div></div>`},
+   if(!G.rs){const F=G.res.map(x=>byT(x.t)||x),n=F.length;return `<div class="stage"><div class="ready"><p class="pill">ปิดโหวตรอบตัดสินแล้ว</p>${stk('พร้อมเฉลย','big2')}<p>ผู้เข้ารอบ ${n} คน · ประกาศที่ ${[3,2,1].slice(3-k).join(' ')} ตามลำดับ</p><div class="wall" style="--av:min(${n<=5?8:6}rem,13cqw,20vh);flex:none;margin-top:.6rem">${F.map(p=>`<div>${av(p)}<u>${esc(p.name)}</u></div>`).join('')}</div></div><div class="foot" style="justify-content:center">${nx}${btn('hub','หน้าโหวตชุด')}</div></div>`}
+   const r=pl(G.rs),x=G.res[r-1],p={...(byT(x.t)||x),t:x.t,name:x.name},prev=G.res.slice(r,k).map((y,i)=>({...(byT(y.t)||y),name:y.name,r:r+i+1}));
+   return `<div class="stage col rv r${r}"><div class="rvt"><p class="rvk">ที่ <b>${r}</b></p>${phd(p)}<p class="rvn">${x.n2} โหวต</p></div><div class="pfx rvx">${fan(p)}</div>${prev.length?`<p class="chips">${prev.map(y=>`<span>${av(y)}<b>ที่ ${y.r}</b>${esc(y.name)}</span>`).join('')}</p>`:''}<div class="foot" style="justify-content:center">${nx}${btn('hub','หน้าโหวตชุด')}</div></div>`},
+  pod2(){const R=G.res.map((x,i)=>({...(byT(x.t)||{}),t:x.t,name:x.name,r:i+1,n2:x.n2})),top=R.slice(0,3),o=top.length===3?[top[1],top[0],top[2]]:top.length===2?[top[1],top[0]]:top;
+   return `<div class="stage"><h2 class="stk th ttl2">ชุดฮาวายเด็ดสุดแห่งปี</h2>${podium(o,p=>`${p.n2} โหวต`)}${R.length>3?`<p class="chips">${R.slice(3).map(p=>`<span>${av(p)}<b>ที่ ${p.r}</b>${esc(p.name)} · ${p.n2} โหวต</span>`).join('')}</p>`:''}<div class="foot" style="justify-content:center">${btn('again','กลับหน้ารวม','big')}${btn('boom','ฉลองอีกที')}${btn('hub','หน้าโหวตชุด')}</div></div>`},
 
-  title(){const ok=live(Q.rounds[G.ri]||{qs:[]}).length;return `${dc3()}<div class="stage"><div class="ready"><p class="call"><b>เกมตอบคำถาม</b></p><h2>แฟนพันธุ์แท้ ONE JK</h2><p style="font-size:1.3rem">${ok} ข้อ · ตอบจากมือถือ · ถูก ${sg(Q.plus)} ผิด ${sg(-Q.minus)} ไม่ตอบ 0</p><p style="color:var(--soft)">คะแนนเท่ากัน คนตอบถูกเร็วกว่าชนะ</p>${fg('cheer')}</div><div class="foot" style="justify-content:center">${btn('start','เปิดตัวผู้เข้าแข่งขัน','big',ok?'':'disabled')}${btn('again','กลับหน้ารวม')}</div></div>`},
+  title(){const ok=live(Q.rounds[G.ri]||{qs:[]}).length;return `<div class="stage"><div class="ready"><p class="pill">เกมตอบคำถาม</p>${stk('แฟนพันธุ์แท้ ONE JK','big2')}<p>${ok} ข้อ · ตอบจากมือถือ · ถูก ${sg(Q.plus)} ผิด ${sg(-Q.minus)} ไม่ตอบ 0</p><p class="sub">คะแนนเท่ากัน คนตอบถูกเร็วกว่าชนะ</p>${fg('cheer')}</div><div class="foot" style="justify-content:center">${btn('start','เปิดตัวผู้เข้าแข่งขัน','big',ok?'':'disabled')}${btn('again','กลับหน้ารวม')}</div></div>`},
 
-  intro(){const L=P(),n=L.length;return `<div class="stage"><h2 style="font-size:clamp(2rem,5.4cqw,4.6rem);text-align:center">ผู้เข้าแข่งขัน <span style="color:var(--sun)">${n}</span> คน</h2><div class="wall" style="--av:min(${n<=10?9:n<=20?7:n<=32?5.6:4.2}rem,17cqw)">${L.map((p,i)=>`<div style="animation-delay:${Math.min(i*70,1800)}ms">${av(p)}<u>${esc(p.name)}</u></div>`).join('')}</div><div class="foot" style="justify-content:center">${btn('first','เริ่มข้อแรก','big')}<span>${esc(Q.rounds[G.ri]?.t)} · ${G.qs.length} ข้อ · ถูก ${sg(Q.plus)} ผิด ${sg(-Q.minus)} ไม่ตอบ 0</span></div></div>`},
-  ready(){return `<div class="stage"><div class="ready">${fg('think')}<h2>ข้อ ${G.i+1} จาก ${G.qs.length}</h2><p class="huge" style="font-size:clamp(3rem,9cqw,8rem);font-weight:800;font-style:italic;line-height:1.1;color:var(--sun)" id="cd">3</p></div></div>`},
+  intro(){const L=P(),n=L.length;return `<div class="stage"><h2 class="stk th ttl2">ผู้เข้าแข่งขัน <em>${n}</em> คน</h2><div class="wall" style="--av:min(${n<=10?9:n<=20?7:n<=32?5.6:4.2}rem,17cqw)">${L.map((p,i)=>`<div style="animation-delay:${Math.min(i*70,1800)}ms">${av(p)}<u>${esc(p.name)}</u></div>`).join('')}</div><div class="foot" style="justify-content:center">${btn('first','เริ่มข้อแรก','big')}<span>${esc(Q.rounds[G.ri]?.t)} · ${G.qs.length} ข้อ · ถูก ${sg(Q.plus)} ผิด ${sg(-Q.minus)} ไม่ตอบ 0</span></div></div>`},
+  ready(){return `<div class="stage"><div class="ready">${fg('think')}<h2 class="stk th ttl2">ข้อ ${G.i+1} จาก ${G.qs.length}</h2><p class="stk th num" id="cd">3</p></div></div>`},
   ask(){const x=cur();return `<div class="stage"><div class="top">${head(x)}${clock}</div><div class="grid">${x.o.map((o,i)=>`<div class="opt panel"><i>${i+1}</i><span>${esc(o)}</span></div>`).join('')}</div><div class="foot"><p class="call">ตอบแล้ว <b id="got"></b></p><span class="sp"></span>${btn('stop','หมดเวลาเลย')}</div></div>`},
   show(){const x=cur(),L=P(),n=i=>L.filter(p=>p.a?.c===i).length,no=L.filter(p=>!p.a).length;return `<div class="stage"><div class="top" style="min-height:0">${head(x)}</div><div class="grid res" style="--wa:${L.length>16?1.9:2.4}rem">${x.o.map((o,i)=>`<div class="opt panel ${i===x.c?'on':'off'}"><i>${i+1}</i><span>${esc(o)}</span><em>${n(i)} คน</em><div class="whoa">${L.filter(p=>p.a?.c===i).map(p=>`<span>${av(p)}<u>${esc(p.name)}</u></span>`).join('')}</div></div>`).join('')}</div>${full(x.n)?`<p class="note">${esc(x.n)}</p>`:''}
    <p class="call" role="status">${G.v?'ข้อนี้ไม่คิดคะแนน':`ถูก <b>${n(x.c)}</b> ผิด <b>${L.length-no-n(x.c)}</b> ไม่ตอบ <b>${no}</b>${no&&!G.v?`<small> ${esc(L.filter(p=>!p.a).map(p=>p.name).join(', '))}</small>`:''}`}</p><div class="foot">${btn('board','ดูตารางคะแนน','big')}<span class="sp"></span>${btn('void',G.v?'กลับมาคิดคะแนน':'ไม่คิดคะแนนข้อนี้')}</div></div>`},
-  board(){const a=ranks(),end=G.i+1>=G.qs.length;return `<div class="stage"><h2 style="font-size:clamp(1.6rem,3.6cqw,3rem)">คะแนนหลังข้อ ${G.i+1}</h2>${table(a)}<div class="foot">${btn(end?'final':'next',end?'ประกาศผู้ชนะ':'ข้อต่อไป','big')}<span>${end?'':`เหลืออีก ${G.qs.length-G.i-1} ข้อ`}</span></div></div>`},
-  final(){const a=ranks(),top=a.slice(0,3),o=top.length===3?[top[1],top[0],top[2]]:top.length===2?[top[1],top[0]]:top,h=[1,.66,.42],rest=a.slice(3);
-   return `<div class="stage"><h2 style="font-size:clamp(1.7rem,4.4cqw,3.6rem);text-align:center">ผู้ชนะ ${esc(Q.rounds[G.ri]?.t)}</h2><div class="pod">${o.map(p=>`<div class="p${p.r}">${av(p)}<h3>${esc(p.name)}</h3><p>${p.s} คะแนน ถูก ${p.ok} ข้อ${full(Q.prize[p.r-1])?`<br>${esc(Q.prize[p.r-1])}`:''}</p><div class="blk panel" style="height:calc(${h[p.r-1]??.42}*min(11rem,15vh))">${p.r}</div></div>`).join('')}</div>
+  board(){const a=ranks(),end=G.i+1>=G.qs.length;return `<div class="stage"><h2 class="stk th ttl3">คะแนนหลังข้อ ${G.i+1}</h2>${table(a)}<div class="foot">${btn(end?'final':'next',end?'ประกาศผู้ชนะ':'ข้อต่อไป','big')}<span>${end?'':`เหลืออีก ${G.qs.length-G.i-1} ข้อ`}</span></div></div>`},
+  final(){const a=ranks(),top=a.slice(0,3),o=top.length===3?[top[1],top[0],top[2]]:top.length===2?[top[1],top[0]]:top,rest=a.slice(3);
+   return `<div class="stage"><h2 class="stk th ttl2">ผู้ชนะ ${esc(Q.rounds[G.ri]?.t)}</h2>${podium(o,p=>`${p.s} คะแนน · ถูก ${p.ok} ข้อ${full(Q.prize[p.r-1])?`<br><b class="prz">${esc(Q.prize[p.r-1])}</b>`:''}`)}
    ${rest.length?`<div class="scroll rest" style="max-height:34vh;overflow-y:auto;flex:none">${table(rest,false)}</div>`:''}
    <div class="foot" style="justify-content:center">${btn('again','กลับหน้ารวม','big')}${btn('boom','ฉลองอีกที')}${btn('hist','ดูผลที่บันทึก')}</div></div>`}};
  function home(){const sv=LS.get(DEMO?'ojk-demo':'ojk-live'),can=!DEMO&&sv?.G?.room&&Date.now()-sv.at<432e5,np=can?Object.keys(sv.G.p).length:0;
@@ -634,14 +742,13 @@ function Host(BASE,KEY){
  function rvDone(){const k=Math.min(3,G.res.length);G.cdEnd=0;G.rs=Math.min(k,G.rs+1);const r=k-G.rs+1;set('rv');
   if(r===1){SND.fan();party(380);setTimeout(()=>{if(G?.ph==='rv')party(260)},1100);setTimeout(()=>{if(G?.ph==='rv'){party(200);SND.fan()}},2600)}else{SND.reveal();party(r===2?200:130)}}
  let seen='';
- function render(){const g=view==='game';bar.hidden=view==='home'||(g&&(G.ph==='lobby'||G.ph==='ss'||(G.ph==='rv'&&!!G.cdEnd)));bar.className=g?'play':'';
-  bar.innerHTML=g?`<b>ONE JK New Year Party</b><span id="net" role="status" style="color:var(--sun)">${online?'':'กำลังเชื่อมต่อ'}</span>${btn('snd',snd?'ปิดเสียง':'เปิดเสียง','tool')}${document.fullscreenEnabled?btn('full','เต็มจอ','tool'):''}${ask==='out'?btn('home','ออกแน่นอน','no2'):btn(G.ph==='lobby'||G.ph==='final'?'home':'askout','ออก','tool')}`:`<b>ONE JK New Year Party</b>${btn('home','กลับหน้าแรก','tool')}`;
-  if(bar.hidden)bar.innerHTML='';main.innerHTML=view==='home'?home():view==='edit'?editor():view==='hist'?histV():(V[G.ph]||V.lobby)();
+ function render(){const g=view==='game';$('#app').classList.toggle('tw',g);bar.hidden=view==='home'||(g&&(G.ph==='lobby'||G.ph==='ss'||(G.ph==='rv'&&!!G.cdEnd)));bar.className=g?'play':'';
+  bar.innerHTML=g?`<b>ONE JK New Year Party</b><span id="net" role="status">${online?'':'กำลังเชื่อมต่อ'}</span>${btn('snd',snd?'ปิดเสียง':'เปิดเสียง','tool')}${document.fullscreenEnabled?btn('full','เต็มจอ','tool'):''}${ask==='out'?btn('home','ออกแน่นอน','no2'):btn(G.ph==='lobby'||G.ph==='final'?'home':'askout','ออก','tool')}`:`<b>ONE JK New Year Party</b>${btn('home','กลับหน้าแรก','tool')}`;
+  if(bar.hidden)bar.innerHTML='';main.classList.toggle('dn',g&&['ask','show','board','final'].includes(G.ph));main.innerHTML=view==='home'?home():view==='edit'?editor():view==='hist'?histV():(f=>(f===V.lobby||f===V.ss?'':dcs())+f())(V[G.ph]||V.lobby);if(g)fit();
   if(g&&G.ph==='ask'){count();$('#sec').textContent=Q.sec}
   if(g&&G.ph==='lobby')bubbles();
   if(g&&G.ph==='v2')count2();
   ssStop();if(g&&G.ph==='ss'){ssShow(true);ssT=setInterval(()=>ssShow(),7000)}
-  if(g&&G.ph==='qa'){qaTick();if(!qaT)qaT=setInterval(qaTick,3000)}
   if(g&&G.ph==='rv'&&G.cdEnd)cdRun();
   const k=view+(G?.ph||'')+(G?.i||0)+tab;if(k!==seen){seen=k;scrollTo(0,0)}}
  const A={
