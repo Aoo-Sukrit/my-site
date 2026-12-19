@@ -331,7 +331,7 @@ SND.join=()=>{const t=now();nt(mf(76),t,.1,'triangle',.16);nt(mf(83),t+.08,.22,'
 SND.fan=()=>{const t=now();[[60,0,.15],[60,.17,.15],[60,.34,.15],[65,.51,.4],[69,.95,.15],[72,1.12,.9]].forEach(([n,a,d])=>{nt(mf(n),t+a,d+.1,'sawtooth',.06);nt(mf(n+12),t+a,d+.1,'square',.045);nt(mf(n-12),t+a,d+.1,'triangle',.16)});[0,.51,1.12].forEach(a=>{kick(t+a,.6);clap(t+a,.2)})};
 const okPx=x=>typeof x==='string'&&x.length<130000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x);
 const POSE=['รูปหน้า','ยืนตรงเต็มตัว','โพสท่านายแบบ','ท่าฮาวาย ชากา','ฟรีสไตล์สุดฮา'];
-const PQ=['ชุดที่ใส่มาวันนี้ได้แรงบันดาลใจจากอะไร','ถ้าได้ที่หนึ่งคืนนี้ จะเอารางวัลไปทำอะไรเป็นอย่างแรก','ถ้าต้องติดเกาะฮาวายกับเพื่อนร่วมงาน 1 คน จะเลือกใคร เพราะอะไร','ปีใหม่นี้อยากบอกอะไรกับ ONE JK','ถ้าเป็นแผงโซลาร์ได้หนึ่งวัน จะไปอยู่บนหลังคาบ้านใคร','สิ่งที่ภูมิใจที่สุดในปีที่ผ่านมาคืออะไร','ถ้าถูกรางวัลที่หนึ่ง วันจันทร์จะยังมาทำงานไหม','ขอท่าเต้นฮูลาประกอบคำตอบ ทำไมคุณถึงควรได้ที่หนึ่ง','ปีหน้าอยากเห็นตัวเองเปลี่ยนแปลงเรื่องอะไร','ถ้าต้องขายโซลาร์ให้นางเงือก จะเปิดการขายว่าอย่างไร','ใครในบริษัทที่อยากขอบคุณที่สุดในปีนี้ เพราะอะไร','สันติภาพของโลกสำคัญอย่างไร ตอบให้จบใน 10 วินาที'];
+const PQ=['ถ้าแฟนกับพี่เดี่ยวโทรมาพร้อมกันตอนตีสอง จะรับสายใครก่อน เพราะอะไร','ความรักกับแผงโซลาร์เหมือนกันตรงไหน','ระหว่างหลังคาโรงงานตอนเที่ยงกับคุณในชุดคืนนี้ อะไรร้อนกว่ากัน ขอเหตุผลด้วย','ชุดที่ใส่คืนนี้ ถ้าต้องถอดออกสักชิ้นเพื่อแลกกับที่หนึ่ง จะถอดชิ้นไหน','ถ้าพี่เดี่ยวให้เลือกระหว่างโบนัสสองเท่ากับวันหยุดไปฮันนีมูนหนึ่งเดือน จะเลือกอะไร'];
 const okImg=x=>typeof x==='string'&&x.length<90000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x);
 const hue=t=>[...String(t)].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
 const av=p=>okImg(p.img)?`<img class="av" src="${p.img}" alt="">`:`<span class="av" style="background:hsl(${hue(p.t)} 55% 40%)"><span>${esc([...String(p.name)][0]||'?')}</span></span>`;
@@ -662,8 +662,7 @@ function Host(BASE,KEY){
   hub(){const n=P().length,c=ask==='vc',r=ask==='rs',pk=DEMO?'':btn('peek','คัดลอกลิงก์ดูผลโหวต (ส่วนตัว)','gh');
    return `<div class="stage"><div class="ready hubw"><p class="pill">โหวตชุดฮาวายเด็ดสุด</p>${stk(G.vo?'เปิดโหวตอยู่':'ปิดโหวตรอบแรกแล้ว','big2')}
    <p class="hubs">${G.vo?`โหวตแล้ว <b class="g1a">${nv1()}</b> จาก <span class="g1b">${n}</span> คน · เลือกได้คนละ <span class="vmx">${vmax1()}</span> คน เปลี่ยนได้จนกว่าจะปิดโหวต`:`ผู้เข้ารอบ <b>${(G.fin||[]).length}</b> คน`}</p>
-   <p class="sub">สไลด์โชว์เปิดทิ้งไว้ระหว่างทานข้าว · ปิดโหวตแล้วคัด 5 คนเข้ารอบ · ตอบคำถาม · โหวตตัดสินคนละ 1 เสียง · เฉลยที่ 3 2 1</p>
-   <label class="pzin">คำถามรอบตอบคำถาม บรรทัดละ 1 คำถาม ระบบจะสุ่มให้ผู้เข้ารอบทีละคน<textarea id="pqs" rows="4">${esc(LS.get('ojk-pq')||PQ.join('\n'))}</textarea></label></div>
+   <p class="sub">สไลด์โชว์เปิดทิ้งไว้ระหว่างทานข้าว · ปิดโหวตแล้วคัด 5 คนเข้ารอบ · ตอบคำถาม · โหวตตัดสินคนละ 1 เสียง · เฉลยที่ 3 2 1</p></div>
    <div class="foot" style="justify-content:center">${G.vo?btn('ss','สไลด์โชว์','big')+(c?`<span role="alert">ปิดแล้วเปิดโหวตรอบแรกใหม่ไม่ได้ ยืนยันไหม</span>${btn('vclose','ยืนยัน ปิดโหวต','no2')}${btn('vcno','ยกเลิก')}`:btn('vcask','ปิดโหวต ประกาศผู้เข้ารอบ','big',n>=2?'':'disabled'))
     :(G.f2?btn('go2','ไปต่อ: '+F2[G.f2],'big'):'')+btn('ss','สไลด์โชว์')+(r?`<span role="alert">ล้างผลโหวตทั้งหมด เริ่มรอบแรกใหม่ ยืนยันไหม</span>${btn('g2reset','ยืนยัน เริ่มใหม่','no2')}${btn('vcno','ยกเลิก')}`:btn('rsask','เริ่มโหวตใหม่ทั้งหมด'))}
     ${btn('again','กลับหน้ารวม')}${pk}<span id="cp" role="status"></span>${G.vo&&n<2?'<span>ต้องมีอย่างน้อย 2 คนถึงจะปิดโหวตได้</span>':''}</div></div>`},
@@ -773,7 +772,7 @@ function Host(BASE,KEY){
   first(){ready()},
   g2reset(){ask='';G.vo=1;G.vid='v1-'+(++G.nz);G.v1done=0;G.fin=[];G.cand=[];G.res=null;G.c1=null;G.f2=null;G.cdEnd=0;G.rs=0;P().forEach(p=>{p.v1=null;p.v=null});set('hub')},
   qastart(){G.qi=0;G.qq='';G.qu=[];set('qa');SND.fan()},
-  qadraw(){const L=String(LS.get('ojk-pq')||PQ.join('\n')).split('\n').map(x=>x.trim().slice(0,160)).filter(Boolean);if(!L.length)return;let c=L.filter(x=>!(G.qu||[]).includes(x));if(!c.length){G.qu=[];c=L}G.qq=c[Math.floor(Math.random()*c.length)];(G.qu??=[]).push(G.qq);set('qa');SND.reveal()},
+  qadraw(){const L=PQ;let c=L.filter(x=>!(G.qu||[]).includes(x));if(!c.length){G.qu=[];c=L}G.qq=c[Math.floor(Math.random()*c.length)];(G.qu??=[]).push(G.qq);set('qa');SND.reveal()},
   qanext(){G.qi++;G.qq='';qK=0;set('qa');SND.reveal()},
   vclose(){const r1=G.vo&&G.ph!=='v2',c={};ask='';P().forEach(p=>((r1?p.v1:p.v)||[]).forEach(t=>c[t]=(c[t]||0)+1));const n=t=>c[t]||0,rk=reach(r1?'v1':'v',r1?'v1s':'vs'),rt=t=>rk[t]||0;
    if(r1){const L=P().sort((a,b)=>n(b.t)-n(a.t)||rt(a.t)-rt(b.t)||a.j-b.j);if(L.length<2)return render();stopMusic();G.c1=c;G.n1=nv1();let F=L.filter(p=>n(p.t)>0).slice(0,5);if(F.length<2)F=L.slice(0,Math.min(5,L.length));G.fin=F.map(p=>p.t).sort(()=>Math.random()-.5);G.fi=-1;G.vo=0;G.v1done=1;set('fin');SND.reveal()}
@@ -804,7 +803,7 @@ function Host(BASE,KEY){
   pasteq(){let x;try{x=JSON.parse($('#io').value)}catch{}const ok=okQ(x)&&x.rounds.every(r=>typeof r.t==='string'&&r.qs.every(q=>q&&typeof q.q==='string'&&(q.k==='tf'||Array.isArray(q.o)&&q.o.length===4)));if(!ok)return $('#iom').textContent='ชุดที่วางไม่ครบ ลองคัดลอกใหม่';for(const[k,a,b,d]of[['plus',1,100,10],['minus',0,100,5],['sec',5,90,15]])x[k]=Math.min(b,Math.max(a,Math.round(+x[k])||d));Q=x;saveQ();render();$('#iom').textContent='ใช้ชุดใหม่แล้ว'}};
  const foc=()=>[...main.querySelectorAll('.card')].pop()?.querySelector('input')?.focus();
  $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a]?.(b)});
- main.addEventListener('input',e=>{const t=e.target;if(t.id==='pqs')LS.set('ojk-pq',t.value);if(!t.dataset.e)return;const p=t.dataset.e.split('.');let o=Q;while(p.length>1)o=o[p.shift()];const f=p[0];
+ main.addEventListener('input',e=>{const t=e.target;if(!t.dataset.e)return;const p=t.dataset.e.split('.');let o=Q;while(p.length>1)o=o[p.shift()];const f=p[0];
   if(t.type==='number'){if(t.value===''||!t.validity.valid)return;o[f]=Math.round(+t.value)}else if(t.type==='radio')o[f]=+t.value;else o[f]=t.value;saveQ();
   if(tab>=0){const c=t.closest('[data-c]');if(c)c.querySelector('.miss').textContent=rdy(Q.rounds[tab].qs[+c.dataset.c])?'':'ยังเติมไม่ครบ จะไม่ถูกถาม';$('.tabs').children[tab].textContent=`${Q.rounds[tab].t} (${live(Q.rounds[tab]).length})`}});
  document.addEventListener('keydown',e=>{if(view!=='game'||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.matches?.('input,textarea'))return;if((e.key===' '||e.key==='Enter')&&e.target.matches?.('button'))return;if([' ','Enter','PageDown','ArrowRight'].includes(e.key)){e.preventDefault();main.querySelector('.foot .big')?.click()}});
