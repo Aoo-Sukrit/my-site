@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,500;0,600;1,700;1,800&family=Pacifico&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,500;0,600;1,700;1,800&family=Pacifico&family=Lilita+One&display=swap">
 <style>
 :root{color-scheme:light;--bg:light-dark(#1a7a3a,#0b3520);--deep:light-dark(#115a29,#062414);--mid:light-dark(#3fae5a,#1a6a3c);--cell:#0d4424;--line:#3c9a5a;--frame:#fff6dc;--sun:#ffd43b;--pink:#f06595;--soft:#dcf5e0;--dark:#0f3d21;--ink:light-dark(#14532d,#eaf7ec);--paper:light-dark(#ffffff,#0a2a19);--hot:light-dark(#e03131,#ff8787);--bad:#ff9a8b;--good:#7ce0a3}
 
@@ -118,7 +118,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 #app.tw{background:radial-gradient(ellipse at 50% 55%,#fff 0 55%,var(--t-tint));color:var(--ink)}
 .tw #main:has(.trop){background:var(--paper)}
 .tw #bar{background:none;color:var(--ink);position:relative;z-index:3}
-.tw #bar b{font-family:Pacifico,Kanit,cursive;font-style:normal;font-weight:400;color:var(--t-g2);font-size:1.25em}
+.tw #bar b{font-family:'Lilita One',Kanit,sans-serif;font-style:normal;font-weight:400;color:var(--t-g2);font-size:1.3em;letter-spacing:.02em;-webkit-text-stroke:.16em #fff;paint-order:stroke fill;filter:drop-shadow(0 .06em 0 #14532d33)}
 .tw .tool{background:var(--t-ghost);color:#6f9a78;border:1px solid var(--t-line);border-radius:99rem;min-height:0;padding:.15rem .9rem;font-weight:400}
 .tw .tool:hover,.tw .tool:focus-visible{background:#e6f4e9;color:#2f7d40}
 .tw :focus-visible{outline-color:var(--ink)}
@@ -134,7 +134,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 .tw #main.dn .stage{padding-inline:max(calc(16*var(--u,1px)),9.5cqw)}.tw #main.dn .deco.tl2,.tw #main.dn .deco.trs{width:6.5cqw}.tw #main.dn .deco.brs,.tw #main.dn .deco.bls{width:9cqw}.tw .stage>.call{text-align:center}.tw .deco.bls{left:0;bottom:0;transform:scaleX(-1)}.tw .deco.brs{right:0;bottom:0}
 /* ป้าย และ ตัวหนังสือสติกเกอร์ */
 .pill{display:inline-block;background:var(--t-pill);color:#fff;border-radius:99rem;padding:.12em 1em;font-weight:500;font-style:normal;font-size:max(calc(16*var(--u,1px)),1.05rem);line-height:1.5}
-.stk{font-family:Pacifico,Kanit,cursive;font-weight:400;font-style:normal;color:var(--t-g2);-webkit-text-stroke:.24em #fff;paint-order:stroke fill;filter:drop-shadow(0 .07em 0 #14532d30);line-height:1.35;padding:0 .25em;margin:0;text-wrap:balance}
+.stk .sy{font-family:Kanit,sans-serif;font-weight:800;font-style:normal}.stk{font-family:Pacifico,Kanit,cursive;font-weight:400;font-style:normal;color:var(--t-g2);-webkit-text-stroke:.24em #fff;paint-order:stroke fill;filter:drop-shadow(0 .07em 0 #14532d30);line-height:1.35;padding:0 .25em;margin:0;text-wrap:balance}
 .stk.th{font-family:Kanit,sans-serif;font-weight:800;font-style:italic;color:var(--t-g3);-webkit-text-stroke-width:.2em;line-height:1.3}
 .fit{white-space:nowrap;text-wrap:nowrap;font-size:calc(var(--fs)*var(--fit,1));max-width:100%}
 .ttl2{font-size:clamp(1.8rem,4.4cqw,3.8rem);text-align:center;align-self:center}.ttl3{font-size:clamp(1.6rem,3.6cqw,3rem);align-self:flex-start}.stk em{font-style:inherit;color:var(--pink)}
@@ -159,10 +159,10 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 .sl{position:absolute;inset:0}
 .sli{position:absolute;inset:0;z-index:2;animation:slin .9s ease both}.sli.out{z-index:1;animation:slout .9s ease both}.sli.out figure{animation:none}
 @keyframes slin{from{opacity:0}}@keyframes slout{to{opacity:0;transform:translateY(calc(-14*var(--k)))}}
-.ssh{position:absolute;left:0;right:0;top:calc(30*var(--k));height:calc(124*var(--k));display:flex;justify-content:center;align-items:center;gap:calc(16*var(--k))}
-.ssh .av{font-size:calc(96*var(--k));box-shadow:0 calc(10*var(--k)) calc(24*var(--k)) #14532d33;animation:bob 3s ease-in-out infinite}
-.ssh h2{--fs:calc(92*var(--k));max-width:calc(560*var(--k));flex:0 1 auto}.ssh h2.th{--fs:calc(86*var(--k))}
-.sli .fan{--f:var(--k);position:absolute;left:0;right:0;top:calc(178*var(--k))}
+.ssh{position:absolute;left:0;right:0;top:calc(16*var(--k));height:calc(166*var(--k));display:flex;justify-content:center;align-items:center;gap:calc(22*var(--k))}
+.ssh .av{font-size:calc(146*var(--k));box-shadow:0 calc(10*var(--k)) calc(24*var(--k)) #14532d33;animation:bob 3s ease-in-out infinite}
+.ssh h2{--fs:calc(124*var(--k));max-width:calc(620*var(--k));flex:0 1 auto}.ssh h2.th{--fs:calc(112*var(--k))}
+.sli .fan{--f:calc(var(--k)*.95);position:absolute;left:0;right:0;top:calc(200*var(--k))}
 .bubs{position:absolute;inset:0;z-index:0}
 .bb{position:absolute;display:block;width:var(--av);height:var(--av);opacity:.92;animation:bob2 var(--dur,3s) ease-in-out var(--dl,0s) infinite;transition:opacity .7s,scale .7s}
 .bb.off{opacity:0;scale:.3}.bb .av{font-size:var(--av);box-shadow:0 calc(6*var(--k)) calc(14*var(--k)) #14532d26}.bb .av>span{font-size:.42em}.bb.pop .av{animation:pop .7s}
@@ -171,7 +171,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 .ssc{position:absolute;right:calc(56*var(--k));bottom:calc(44*var(--k));width:calc(168*var(--k));height:calc(168*var(--k));border-radius:50%;background:var(--pink);color:#fff;display:grid;place-content:center;justify-items:center;text-align:center;box-shadow:0 calc(14*var(--k)) calc(32*var(--k)) #f0659566;animation:bobs 3.4s ease-in-out infinite;z-index:3;font-size:calc(16*var(--k));line-height:1.3}
 .ssc b{display:block;font-size:calc(62*var(--k));font-weight:800;font-style:italic;line-height:1.05;font-variant-numeric:tabular-nums}.ssc i{font-style:normal}.ssc span:last-child{font-size:calc(18*var(--k));font-weight:500}
 .ssb{position:absolute;left:calc(300*var(--k));right:calc(300*var(--k));bottom:calc(28*var(--k));display:grid;justify-items:center;gap:calc(4*var(--k));z-index:3}
-.ssb p:first-child{display:flex;align-items:center;gap:calc(12*var(--k))}.pac{font-family:Pacifico,cursive;color:var(--t-g1);font-size:calc(26*var(--k));line-height:1.5;white-space:nowrap}
+.ssb p:first-child{display:flex;align-items:center;gap:calc(12*var(--k))}.pac{font-family:'Lilita One',Kanit,sans-serif;color:var(--t-g2);font-size:calc(34*var(--k));line-height:1.3;letter-spacing:.02em;white-space:nowrap;-webkit-text-stroke:calc(7*var(--k)) #fff;paint-order:stroke fill;filter:drop-shadow(0 calc(4*var(--k)) 0 #14532d2e)}.pac em{font-style:normal;color:var(--pink)}
 .alo{display:inline-block;background:var(--pink);color:#fff;font-family:Pacifico,cursive;font-size:calc(17*var(--k));padding:calc(1*var(--k)) calc(16*var(--k)) calc(5*var(--k));border-radius:99rem;rotate:-4deg;box-shadow:0 calc(4*var(--k)) calc(10*var(--k)) #f0659555;white-space:nowrap}
 #ssn{font-size:calc(17*var(--k));color:var(--t-ink2);font-weight:500}
 .slw.none .ssq,.slw.none .ssc{display:none}
@@ -180,6 +180,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 /* หน้าทั่วไป */
 .tw .stage{color:var(--ink)}
 .tw .call{color:var(--ink)}.tw .call b{color:var(--pink);font-weight:700}.tw .call small{color:var(--t-ink2)}
+.fgo{gap:1.4rem}.tw .ready>p.fgq{font-size:max(calc(34*var(--u,1px)),1.6rem);font-weight:600;color:var(--t-g3)}.gob{font-size:max(calc(40*var(--u,1px)),1.8rem)!important;padding:.35em 1.6em!important;border-radius:99rem!important;background:var(--pink)!important;color:#fff!important;border:0!important;box-shadow:0 .25em .7em #f0659566;animation:gob 1.6s ease-in-out infinite}@keyframes gob{50%{transform:scale(1.07)}}
 .tw .ready h2:not(.stk){color:var(--t-g3)}.tw .ready>p:not(.pill){font-size:max(calc(18*var(--u,1px)),1.25rem);color:var(--ink)}
 .tw .ready .sub,.tw .sub2{color:var(--t-ink2);font-size:max(calc(16*var(--u,1px)),1.1rem)}
 .big2{font-size:clamp(2.6rem,7.5cqw,6.4rem)}
@@ -545,17 +546,17 @@ function Host(BASE,KEY){
  let ssT=0,ssK=0,qaT=0,qK=0,qrC=['',''];
  const qrU=()=>{const u=url();if(qrC[0]!==u)qrC=[u,qr(u)];return qrC[1]};
  const ssStop=()=>{clearInterval(ssT);ssT=0};
- const th=t=>/[\u0E00-\u0E7F]/.test(t)?' th':'',stk=(t,c='',g='h2')=>`<${g} class="stk${th(t)} ${c}">${esc(t)}</${g}>`;
+ const th=t=>/[\u0E00-\u0E7F]/.test(t)?' th':'',stk=(t,c='',g='h2')=>`<${g} class="stk${th(t)} ${c}">${th(t)?esc(t):String(t).split(/([^A-Za-z0-9\s.,'!?&-]+)/).map((x,i)=>i%2?`<span class="sy">${esc(x)}</span>`:esc(x)).join('')}</${g}>`;
  const hasPx=p=>[1,2,3,4].some(i=>PX[p.t]?.[i]),phd=(p,f=hasPx(p))=>`<div class="phd">${f?av(p):''}${stk(p.name,'fit')}</div>`;
  function fan(p){const x=[1,2,3,4].filter(i=>PX[p.t]?.[i]),n=x.length;
   if(!n)return `<div class="fan n0"><figure class="f0">${okImg(p.img)?`<img src="${p.img}" alt="${esc(p.name)}">`:av(p)}</figure></div>`;
   const[h,...r]=x,o=n===1?[[h,'h']]:n===2?[[h,'h'],[r[0],'r']]:n===3?[[r[0],'l'],[h,'h'],[r[1],'r']]:[[r[0],'l'],[h,'h'],[r[1],'r'],[r[2],'r2']];
-  return `<div class="fan n${n}">${o.map(([i,c],j)=>`<figure class="${c}" style="--d:${c==='h'?0:j+1}"><img src="${PX[p.t][i]}" alt="${esc(p.name)} ${POSE[i]}"><figcaption>${POSE[i]}</figcaption></figure>`).join('')}</div>`}
+  return `<div class="fan n${n}">${o.map(([i,c],j)=>`<figure class="${c}" style="--d:${c==='h'?0:j+1}"><img src="${PX[p.t][i]}" alt="${esc(p.name)} ${POSE[i]}"></figure>`).join('')}</div>`}
  function fit(r=main){r.querySelectorAll('.fit').forEach(e=>{e.style.removeProperty('--fit');const c=e.clientWidth,w=e.scrollWidth;if(c&&w>c+1)e.style.setProperty('--fit',(c/w*.97).toFixed(3))})}
  document.fonts?.addEventListener?.('loadingdone',()=>fit());addEventListener('resize',()=>fit());
  const slide=p=>`<div class="ssh">${hasPx(p)?av(p):''}${stk(p.name,'fit')}</div>${fan(p)}`;
  /* ฟองหน้าเพื่อน: ตำแหน่งในกรอบ 1280x720 (ซ้าย บน เส้นผ่านศูนย์กลาง) */
- const SLOT=[[1000,56,72],[1150,178,66],[1200,300,52],[1134,378,62],[1202,438,40],[52,236,56],[24,330,46],[96,392,64],[34,474,52],[124,506,40],[300,612,50],[372,668,34],[890,616,60],[968,560,40],[1050,108,42]];
+ const SLOT=[[1112,26,62],[1150,178,66],[1200,300,52],[1134,378,62],[1202,438,40],[52,236,56],[24,330,46],[96,392,64],[34,474,52],[124,506,40],[300,612,50],[372,668,34],[890,616,60],[968,560,40],[1070,128,40]];
  function ssBub(L,k){const e=$('.bubs');if(!e)return;const S=SLOT.length,n=L.length;
   if(!e.children.length)e.innerHTML=SLOT.map(([x,y,d],i)=>`<span class="bb off" style="left:calc(${x}*var(--k));top:calc(${y}*var(--k));--av:calc(${d}*var(--k));--dur:${(2.6+i*.37%2.6).toFixed(2)}s;--dl:-${(i*.71%3).toFixed(2)}s"></span>`).join('');
   [...e.children].forEach((b,i)=>{const c=[];for(let j=i;j<n;j+=S)if(j!==k)c.push(j);const p=c.length?L[c[Math.floor((ssK+i)/S)%c.length]]:null,key=p?p.t+'|'+(p.img?.length||0):'';
@@ -664,13 +665,13 @@ function Host(BASE,KEY){
   ss(){const n=P().length;return `<div class="slw"><div class="ssz">${deco('tl')}${deco('tr')}${deco('br')}<div class="ssv"><div class="bubs" aria-hidden="true"></div><div class="sl" id="sl"></div>
    <div class="ssq"><div class="qr">${qrU()}</div><p>${G.vo?`<b>สแกนโหวตชุด</b><br>เลือกได้ <span class="vmx">${vmax1()}</span> คน`:'<b>ปิดโหวตรอบแรกแล้ว</b><br>สแกนเข้าร่วมเกม'}</p></div>
    ${G.vo?`<div class="ssc" role="status"><span>โหวตแล้ว</span><b class="g1a">${nv1()}</b><span>จาก <i class="g1b">${n}</i> คน</span></div>`:''}
-   <div class="ssb"><p><span class="pac">ONE JK New Year Party</span><span class="alo">Aloha 2027</span></p><p id="ssn"></p></div></div>
+   <div class="ssb"><p><span class="pac">ONE JK <em>New Year</em> Party</span><span class="alo">Aloha 2027</span></p><p id="ssn"></p></div></div>
    <button class="slb" data-a="hub" aria-label="กลับหน้าโหวตชุด">กลับ</button></div></div>`},
   qa(){const F=G.fin.map(byT).filter(Boolean);if(G.qi>=F.length)G.qi=Math.max(0,F.length-1);const p=F[G.qi],last=G.qi>=F.length-1;if(!p)return `<div class="stage"><div class="ready">${stk('ไม่มีผู้เข้ารอบ','big2')}</div><div class="foot" style="justify-content:center">${btn('hub','หน้าโหวตชุด','big')}</div></div>`;
    return `<div class="stage"><div class="qaw"><div class="qal"><p class="pill">รอบตอบคำถาม · คนที่ ${G.qi+1} จาก ${F.length}</p>${phd(p)}${fan(p)}</div><div class="qar">${G.qq?`<div class="qcard">${esc(G.qq)}</div>`:'<div class="qcard q">?</div>'}</div></div><div class="foot" style="justify-content:center">${G.qq?btn(last?'g2final':'qanext',last?'เริ่มโหวตรอบตัดสิน':'คนถัดไป','big')+btn('qadraw','สุ่มคำถามใหม่'):btn('qadraw','สุ่มคำถาม','big')}${btn('hub','หน้าโหวตชุด')}</div></div>`},
   v2(){return V.vote()},
   vote(){const L=G.cand.map(byT).filter(Boolean),n=L.length,c=ask==='v2c';return `<div class="stage"><h2 class="stk th ttl2">รอบตัดสิน ใครคือที่หนึ่ง</h2><p class="sub2" style="text-align:center">เลือกในมือถือได้ 1 คน เปลี่ยนใจได้จนกว่าจะปิดโหวต ห้ามโหวตตัวเอง</p><div class="wall" style="--av:min(${n<=5?10:7.5}rem,${n<=5?16:14}cqw,${n<=5?30:22}vh)">${L.map(p=>`<div>${av(p)}<u>${esc(p.name)}</u></div>`).join('')}</div><div class="foot"><div class="cnt" role="status"><span>โหวตแล้ว</span><b id="got">0</b><span>จาก <i id="gotn">${P().length}</i> คน</span></div><span class="sp"></span>${c?`<span role="alert">ปิดแล้วโหวตต่อไม่ได้ ยืนยันไหม</span>${btn('vclose','ยืนยัน ปิดโหวต','no2')}${btn('vcno','ยกเลิก')}`:btn('v2ask','ปิดโหวต','big')}</div></div>`},
-  fin(){const F=G.fin.map(byT).filter(Boolean),n=F.length;if(G.fi<n){const p=F[G.fi];return `<div class="stage col"><p class="pill">ผู้เข้ารอบคนที่ ${G.fi+1} จาก ${n}</p>${phd(p)}<div class="pfx">${fan(p)}</div><p class="sub2">ออกมาโชว์ชุดหน้างานหน่อย</p><div class="foot" style="justify-content:center">${btn('finnext',G.fi<n-1?'คนถัดไป':'ดูผู้เข้ารอบทั้งหมด','big')}</div></div>`}
+  fin(){const F=G.fin.map(byT).filter(Boolean),n=F.length;if(G.fi<0)return `<div class="stage"><div class="ready fgo"><p class="pill">ปิดโหวตรอบแรกแล้ว</p>${stk('นับคะแนนครบแล้ว!','big2')}<p class="fgq">พร้อมรู้ไหมว่าใครเข้ารอบ?</p>${btn('finall','เปิดเลย!','big gob')}</div></div>`;if(G.fi<n){const p=F[G.fi];return `<div class="stage col"><p class="pill">ผู้เข้ารอบคนที่ ${G.fi+1} จาก ${n}</p>${phd(p)}<div class="pfx">${fan(p)}</div><p class="sub2">ออกมาโชว์ชุดหน้างานหน่อย</p><div class="foot" style="justify-content:center">${btn('finnext',G.fi<n-1?'คนถัดไป':'ดูผู้เข้ารอบทั้งหมด','big')}</div></div>`}
    return `<div class="stage"><h2 class="stk th ttl2">ผู้เข้ารอบตัดสิน <em>${n}</em> คน</h2><div class="wall" style="--av:min(${n<=5?10:7.5}rem,${n<=5?16:14}cqw,${n<=5?32:24}vh)">${F.map(p=>`<div>${av(p)}<u>${esc(p.name)}</u></div>`).join('')}</div><div class="foot" style="justify-content:center">${btn('qastart','เข้าสู่รอบตอบคำถาม','big')}${btn('g2final','ข้ามไปโหวตรอบตัดสิน')}${btn('hub','หน้าโหวตชุด')}</div></div>`},
   rv(){const k=Math.min(3,G.res.length),pl=r=>k-r+1;
    if(G.cdEnd)return `<div class="cdw"><div class="ring" aria-hidden="true"></div><p class="pill">เฉลยที่ ${pl(G.rs+1)}</p><b id="cdn" aria-live="off">${Math.max(1,Math.ceil((G.cdEnd-Date.now())/1000))}</b></div>`;
@@ -770,8 +771,9 @@ function Host(BASE,KEY){
   qadraw(){const L=String(LS.get('ojk-pq')||PQ.join('\n')).split('\n').map(x=>x.trim().slice(0,160)).filter(Boolean);if(!L.length)return;let c=L.filter(x=>!(G.qu||[]).includes(x));if(!c.length){G.qu=[];c=L}G.qq=c[Math.floor(Math.random()*c.length)];(G.qu??=[]).push(G.qq);set('qa');SND.reveal()},
   qanext(){G.qi++;G.qq='';qK=0;set('qa');SND.reveal()},
   vclose(){const r1=G.vo&&G.ph!=='v2',c={};ask='';P().forEach(p=>((r1?p.v1:p.v)||[]).forEach(t=>c[t]=(c[t]||0)+1));const n=t=>c[t]||0;
-   if(r1){const L=P().sort((a,b)=>n(b.t)-n(a.t)||a.j-b.j);if(L.length<2)return render();stopMusic();G.c1=c;G.n1=nv1();const cut=Math.max(1,n(L[Math.min(4,L.length-1)].t));let F=L.filter(p=>n(p.t)>=cut);if(F.length<2)F=L.slice(0,Math.min(5,L.length));G.fin=F.map(p=>p.t).sort(()=>Math.random()-.5);G.fi=0;G.vo=0;G.v1done=1;set('fin');SND.reveal()}
+   if(r1){const L=P().sort((a,b)=>n(b.t)-n(a.t)||a.j-b.j);if(L.length<2)return render();stopMusic();G.c1=c;G.n1=nv1();const cut=Math.max(1,n(L[Math.min(4,L.length-1)].t));let F=L.filter(p=>n(p.t)>=cut);if(F.length<2)F=L.slice(0,Math.min(5,L.length));G.fin=F.map(p=>p.t).sort(()=>Math.random()-.5);G.fi=-1;G.vo=0;G.v1done=1;set('fin');SND.reveal()}
    else if(G.ph==='v2'){stopMusic();G.n2=P().filter(p=>p.v).length;const F=G.fin.map(byT).filter(Boolean).sort((a,b)=>n(b.t)-n(a.t)||(G.c1?.[b.t]||0)-(G.c1?.[a.t]||0)||a.j-b.j);G.res=F.map(p=>({t:p.t,name:p.name,n1:G.c1?.[p.t]||0,n2:n(p.t)}));G.rs=0;G.cdEnd=0;set('rv');SND.reveal()}},
+  finall(){G.fi=G.fin.length;set('fin');SND.fan();party(160)},
   finnext(){G.fi++;set('fin');G.fi<G.fin.length?SND.reveal():SND.fan()},
   g2final(){G.fin=G.fin.filter(byT);G.cand=[...G.fin];P().forEach(p=>p.v=null);G.id='v2-'+(++G.nz);ask='';set('v2');SND.count(0);music('ask',104);thAt=0;sendTh()},
   rvgo(){const k=Math.min(3,G.res.length);if(G.cdEnd||G.rs>=k)return;hush();G.cdEnd=Date.now()+5000;stopMusic();set('rv')},
