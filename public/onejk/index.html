@@ -536,6 +536,8 @@ function Host(BASE,KEY){
  const P=()=>Object.values(G.p);
  function ranks(){const a=P().sort((x,y)=>y.s-x.s||y.ok-x.ok||x.ms-y.ms||x.j-y.j);let r=0;a.forEach((p,i)=>{if(i){const b=a[i-1];if(p.s!==b.s||p.ok!==b.ok||p.ms!==b.ms)r=i}p.r=r+1});return a}
  const cur=()=>G.qs[G.i];
+ /* คะแนนแบบ Kahoot: ตอบถูก 500 ถึง 1000 ตามความเร็ว ตอบผิดหรือไม่ตอบได้ 0 */
+ const pts=(p,c)=>!p.a||p.a.c!==c?0:Math.round(1000*(1-Math.min(1,Math.max(0,p.a.ms/(Q.sec*1000)))/2));
  const byT=t=>P().find(p=>p.t===t),vmax=()=>1,vmax1=()=>Math.min(3,Math.max(1,P().length-1));
  const PX={},IDB=(()=>{let d;const o=()=>d||(d=new Promise((ok,no)=>{const r=indexedDB.open('ojk-px',1);r.onupgradeneeded=()=>r.result.createObjectStore('px');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
   return{put:(k,v)=>o().then(db=>new Promise(ok=>{const t=db.transaction('px','readwrite');t.objectStore('px').put(v,k);t.oncomplete=ok;t.onerror=ok;t.onabort=ok})).catch(()=>{}),
@@ -641,9 +643,9 @@ function Host(BASE,KEY){
   T=setInterval(()=>{const left=G.end-Date.now(),n=Math.max(0,Math.ceil(left/1000)),e=$('#sec'),a=$('#arc');if(e)e.textContent=n;if(a)a.style.strokeDashoffset=283*(1-Math.max(0,left)/(Q.sec*1000));
    if(n!==last){last=n;if(n>0&&n<=5){SND.tick();M.fast=true;M.bpm=138}}
    if(left<=-900)score()},100)}
- function score(){clearInterval(T);const c=cur().c;P().forEach(p=>{p.d=!p.a?0:p.a.c===c?Q.plus:-Q.minus;p.s+=p.d;if(p.d&&p.a.c===c){p.ok++;p.ms+=p.a.ms}});
+ function score(){clearInterval(T);const c=cur().c;P().forEach(p=>{p.d=pts(p,c);p.s+=p.d;if(p.d&&p.a.c===c){p.ok++;p.ms+=p.a.ms}});
   G.log[G.i]=Object.fromEntries(P().map(p=>[p.t,p.d]));stopMusic();set('show');SND.reveal()}
- function voidQ(){const c=cur().c,k=G.v?1:-1;P().forEach(p=>{const d=!p.a?0:p.a.c===c?Q.plus:-Q.minus;p.s+=k*d;if(p.a?.c===c){p.ok+=k;p.ms+=k*p.a.ms}p.d=G.v?d:0});G.v=G.v?0:1;G.log[G.i]=Object.fromEntries(P().map(p=>[p.t,p.d]));set('show')}
+ function voidQ(){const c=cur().c,k=G.v?1:-1;P().forEach(p=>{const d=pts(p,c);p.s+=k*d;if(p.a?.c===c){p.ok+=k;p.ms+=k*p.a.ms}p.d=G.v?d:0});G.v=G.v?0:1;G.log[G.i]=Object.fromEntries(P().map(p=>[p.t,p.d]));set('show')}
  function finish(){const r=ranks(),h=LS.get('ojk-hist')||[];h.unshift({at:Date.now(),t:Q.rounds[G.ri]?.t||'',m:G.qs.length,rows:r.map(p=>({r:p.r,n:p.name,s:p.s,q:G.qs.map((_,i)=>G.log[i]?.[p.t]??0)}))});LS.set(DEMO?'ojk-hist-demo':'ojk-hist',h.slice(0,30));
   G.fr=0;set('final');SND.reveal();music('ask',96)}
 
@@ -686,7 +688,7 @@ function Host(BASE,KEY){
   pod2(){const R=G.res.map((x,i)=>({...(byT(x.t)||{}),t:x.t,name:x.name,r:i+1,n2:x.n2})),top=R.slice(0,3),o=top.length===3?[top[1],top[0],top[2]]:top.length===2?[top[1],top[0]]:top;
    return `<div class="stage"><h2 class="stk th ttl2">ชุดฮาวายเด็ดสุดแห่งปี</h2>${podium(o,p=>`${p.n2} โหวต`)}${R.length>3?`<p class="chips">${R.slice(3).map(p=>`<span>${av(p)}<b>ที่ ${p.r}</b>${esc(p.name)} · ${p.n2} โหวต</span>`).join('')}</p>`:''}<div class="foot" style="justify-content:center">${btn('again','กลับหน้ารวม','big')}${btn('boom','ฉลองอีกที')}${btn('hub','หน้าโหวตชุด')}</div></div>`},
 
-  title(){const ok=live(Q.rounds[G.ri]||{qs:[]}).length;return `<div class="stage"><div class="ready"><p class="pill">เกมตอบคำถาม</p>${stk('แฟนพันธุ์แท้ ONE JK','big2')}<p>${ok} ข้อ · ตอบจากมือถือ · ถูก ${sg(Q.plus)} ผิด ${sg(-Q.minus)} ไม่ตอบ 0</p><p class="sub">คะแนนเท่ากัน คนตอบถูกเร็วกว่าชนะ</p>${fg('cheer')}</div><div class="foot" style="justify-content:center">${btn('start','เปิดตัวผู้เข้าแข่งขัน','big',ok?'':'disabled')}${btn('again','กลับหน้ารวม')}</div></div>`},
+  title(){const ok=live(Q.rounds[G.ri]||{qs:[]}).length;return `<div class="stage"><div class="ready"><p class="pill">เกมตอบคำถาม</p>${stk('แฟนพันธุ์แท้ ONE JK','big2')}<p>${ok} ข้อ · ตอบจากมือถือ · ตอบถูกได้สูงสุด 1,000 คะแนน</p><p class="sub">ยิ่งตอบเร็วยิ่งได้มาก · ตอบผิดหรือไม่ตอบได้ 0</p>${fg('cheer')}</div><div class="foot" style="justify-content:center">${btn('start','เปิดตัวผู้เข้าแข่งขัน','big',ok?'':'disabled')}${btn('again','กลับหน้ารวม')}</div></div>`},
 
   intro(){const L=P(),n=L.length;return `<div class="stage"><h2 class="stk th ttl2">ผู้เข้าแข่งขัน <em>${n}</em> คน</h2><div class="wall" style="--av:min(${n<=10?9:n<=20?7:n<=32?5.6:4.2}rem,17cqw)">${L.map((p,i)=>`<div style="animation-delay:${Math.min(i*70,1800)}ms">${av(p)}<u>${esc(p.name)}</u></div>`).join('')}</div><div class="foot" style="justify-content:center">${btn('first','เริ่มข้อแรก','big')}<span>${esc(Q.rounds[G.ri]?.t)} · ${G.qs.length} ข้อ · ถูก ${sg(Q.plus)} ผิด ${sg(-Q.minus)} ไม่ตอบ 0</span></div></div>`},
   ready(){return `<div class="stage"><div class="ready">${fg('think')}<h2 class="stk th ttl2">ข้อ ${G.i+1} จาก ${G.qs.length}</h2><p class="stk th num" id="cd">3</p></div></div>`},
@@ -713,7 +715,7 @@ function Host(BASE,KEY){
   ${F(b+'.n',x.n,'เกร็ดตอนเฉลย (ไม่ใส่ก็ได้)')}</article>`}
  function editor(){const r=Q.rounds[tab];return `<div class="ed"><h2>แก้คำถาม</h2><p>พิมพ์แล้วบันทึกให้เอง หน้านี้เห็นเฉลย อย่าเปิดบนจอใหญ่ <span id="sv" role="status">${esc(msg)}</span></p><div class="tabs">${Q.rounds.map((r,i)=>`<button data-a="tab" data-i="${i}" aria-pressed="${tab===i}">${esc(r.t)} (${live(r).length})</button>`).join('')}${btn('addr','เพิ่มชุด','')}<button data-a="tab" data-i="-1" aria-pressed="${tab===-1}">คะแนนและรางวัล</button></div>
   ${r?`<div class="card">${F(`rounds.${tab}.t`,r.t,'ชื่อชุดคำถาม')}${Q.rounds.length>1?`<div>${ask==='r'?btn('delr','ลบทั้งรอบแน่นอน','no2'):btn('askr','ลบรอบนี้')}</div>`:''}</div>${r.qs.map(card).join('')}<div class="btns">${btn('addmc','เพิ่มข้อ 4 ตัวเลือก','big')}${btn('addtf','เพิ่มข้อ จริงหรือมั่ว')}</div>`
-  :`<div class="card"><div class="two">${[['plus','ตอบถูกได้',1,100],['minus','ตอบผิดหัก',0,100],['sec','เวลาต่อข้อ (วินาที)',5,90]].map(([k,l,a,b])=>`<label>${l}<input type="number" id="n-${k}" min="${a}" max="${b}" data-e="${k}" value="${Q[k]}"></label>`).join('')}</div>${[0,1,2].map(i=>F('prize.'+i,Q.prize[i],'ของรางวัลที่ '+(i+1))).join('')}</div>
+  :`<div class="card"><div class="two">${[['sec','เวลาต่อข้อ (วินาที)',5,90]].map(([k,l,a,b])=>`<label>${l}<input type="number" id="n-${k}" min="${a}" max="${b}" data-e="${k}" value="${Q[k]}"></label>`).join('')}</div>${[0,1,2].map(i=>F('prize.'+i,Q.prize[i],'ของรางวัลที่ '+(i+1))).join('')}</div>
    <div class="card"><b>ย้ายชุดคำถามไปอีกเครื่อง</b><label>กดคัดลอก แล้วเอาไปวางในช่องนี้ของอีกเครื่อง<textarea id="io" rows="3"></textarea></label><div class="btns">${btn('copyq','คัดลอกชุดคำถาม')}${btn('pasteq','ใช้ชุดที่วาง')}<span id="iom" role="status"></span></div></div>
    ${ask==='x'?btn('reset','ยืนยัน ล้างที่แก้ทั้งหมด','no2'):btn('askx','คืนคำถามชุดเริ่มต้น')}`}</div>`}
  /* ---- บันทึกคำถาม ---- */
