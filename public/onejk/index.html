@@ -455,7 +455,7 @@ function Phone(root,room){
   <nav class="mn" aria-label="เมนู"><button class="mb" data-go="reg"><i>1</i><span><b>${j?`รูปของฉัน (${n}/5)`:'ลงทะเบียน'}</b><small>${j?'เปลี่ยนรูป หรือเพิ่มรูปท่าอื่น':'ใส่ชื่อเล่นและรูปหน้า'}</small></span></button>
   <button class="mb" data-go="vote" ${j?'':'disabled'}><i>2</i><span><b>โหวตชุด</b><small>${j?vs:'ลงทะเบียนก่อน'}</small></span></button>
   <button class="mb" data-go="game" ${j?'':'disabled'}><i>3</i><span><b>เข้าเล่นเกม</b><small>แฟนพันธุ์แท้ ONE JK${j&&qz?' · กำลังเล่น':''}</small></span></button></nav>
-  <section class="ag" aria-label="ข้อมูลงาน"><p class="agw"><b>อย่าปิดหน้านี้</b> ต้องใช้เล่นเกมตลอดงาน</p><div class="boss"><img src="deaw.webp" alt="พี่เดี่ยว" width="320" height="520"><p><b>มีของรางวัล<br>แจกตลอดงาน</b><span>อย่าเพิ่งรีบกลับนะ!</span><small>รางวัลใหญ่จับตอน 23:00 น.</small></p></div>
+  <section class="ag" aria-label="ข้อมูลงาน"><p class="agw"><b>อย่าปิดหน้านี้</b> ต้องใช้เล่นเกมตลอดงาน</p><div class="boss"><img src="deaw.webp?v=2" alt="พี่เดี่ยว" width="288" height="520"><p><b>มีของรางวัล<br>แจกตลอดงาน</b><span>อย่าเพิ่งรีบกลับนะ!</span><small>รางวัลใหญ่จับตอน 23:00 น.</small></p></div>
   <a class="agm" href="https://drive.google.com/file/d/1GrHJqmv4hvvOoh6LpOeunJ0Jlg-1euoz/view" target="_blank" rel="noopener">ดูเมนูอาหาร</a>
   <h2>กำหนดการ</h2><p class="agd">พุธ 23 ธ.ค. 2569 · ร้านคราฟท์ เอสเตท นนทบุรี</p>
   <ol>${[['17:30','ลงทะเบียน อาหารชุดแรก'],['19:00','อาหารมื้อหลัก ดนตรีสดวงแรก'],['20:30','เล่นเกม แจกของรางวัล'],['21:30','ดนตรีสดวงสอง'],['23:00','จับรางวัลใหญ่ เปิดเพลงสนุกต่อ'],['24:00','ปิดงาน']].map(([t,x])=>`<li><b>${t}</b><span>${x}</span></li>`).join('')}</ol></section>`}
