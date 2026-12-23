@@ -542,8 +542,8 @@ function Host(BASE,KEY){
  const P=()=>Object.values(G.p);
  function ranks(){const a=P().sort((x,y)=>y.s-x.s||y.ok-x.ok||x.ms-y.ms||x.j-y.j);let r=0;a.forEach((p,i)=>{if(i){const b=a[i-1];if(p.s!==b.s||p.ok!==b.ok||p.ms!==b.ms)r=i}p.r=r+1});return a}
  const cur=()=>G.qs[G.i];
- /* คะแนนแบบ Kahoot: ตอบถูก 500 ถึง 1000 ตามความเร็ว ตอบผิดหรือไม่ตอบได้ 0 */
- const pts=(p,c)=>!p.a||p.a.c!==c?0:Math.round(1000*(1-Math.min(1,Math.max(0,p.a.ms/(Q.sec*1000)))/2));
+ /* คะแนนแบบ Kahoot: ตอบถูก 100 ถึง 1000 ตามความเร็ว ตอบผิดหรือไม่ตอบได้ 0 */
+ const pts=(p,c)=>!p.a||p.a.c!==c?0:Math.round(1000*(1-.9*Math.min(1,Math.max(0,p.a.ms/(Q.sec*1000)))));
  const byT=t=>P().find(p=>p.t===t),vmax=()=>1,vmax1=()=>Math.min(3,Math.max(1,P().length-1));
  const PX={},IDB=(()=>{let d;const o=()=>d||(d=new Promise((ok,no)=>{const r=indexedDB.open('ojk-px',1);r.onupgradeneeded=()=>r.result.createObjectStore('px');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
   return{put:(k,v)=>o().then(db=>new Promise(ok=>{const t=db.transaction('px','readwrite');t.objectStore('px').put(v,k);t.oncomplete=ok;t.onerror=ok;t.onabort=ok})).catch(()=>{}),
