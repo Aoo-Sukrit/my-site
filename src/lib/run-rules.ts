@@ -12,14 +12,15 @@ import { thaiDateTimeLong, thaiMonthLabel } from "./date";
 
 /**
  * ขั้นต่ำและขั้นสูงของระยะต่อหนึ่งรายการ
- * ต้องตรงกับ constraint runs_distance_range ใน supabase/migrations/20260925000005_distance_range.sql
+ * ต้องตรงกับ constraint runs_distance_range ล่าสุดใน
+ * supabase/migrations/20261226100000_distance_max_500.sql (เดิม 200 ใน 20260925000005)
  *
  * ขั้นต่ำกันคนกรอกเล่นๆ ทีละ 0.01 จนตารางรก
  * ขั้นสูงกันพิมพ์ผิด เช่นตั้งใจพิมพ์ 7.00 แต่พิมพ์ 700 ซึ่งจะทำให้กระดาน
  * เพี้ยนทั้งเดือนโดยไม่มีใครทันสังเกต
  */
 export const DISTANCE_MIN_KM = 0.5;
-export const DISTANCE_MAX_KM = 200;
+export const DISTANCE_MAX_KM = 500;
 
 export type DistanceCheck = { ok: true } | { ok: false; reason: string };
 
@@ -43,7 +44,7 @@ export function checkDistance(value: string | number): DistanceCheck {
     return {
       ok: false,
       reason:
-        "ระยะเกิน 200 กม. ต่อครั้ง เช็กอีกทีว่าพิมพ์ถูกไหม ถ้าวิ่งจริงให้แอดมินใส่ให้",
+        `ระยะเกิน ${DISTANCE_MAX_KM} กม. ต่อครั้ง เช็กอีกทีว่าพิมพ์ถูกไหม ถ้าวิ่งจริงให้แอดมินใส่ให้`,
     };
   }
 
